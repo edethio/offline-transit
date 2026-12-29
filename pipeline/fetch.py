@@ -4,7 +4,7 @@ import shutil
 import urllib.request
 from pathlib import Path
 
-from . import poi
+from . import poi, streets
 
 AGENT = {"User-Agent": "offline-transit-pipeline"}
 
@@ -28,6 +28,14 @@ def fetch_feeds(config, folder, refresh=False):
             download(feed["url"], target)
         sources[name] = target
     return sources
+
+
+def fetch_streets(config, folder, refresh=False):
+    """The street map changes rarely and is large. The daily run keeps the published one."""
+    if not config.get("streets"):
+        return None
+    target = Path(folder) / config["id"] / "streets.pmtiles"
+    return streets.fetch(config, target) if refresh or not target.exists() else target
 
 
 def fetch_places(config, folder, refresh=False):

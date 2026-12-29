@@ -14,6 +14,11 @@ def write_file(folder, name, document):
     """Compress reproducibly, so that equal content always has an equal hash."""
     data = gzip.compress(dumps(document), 9, mtime=0)
     data = data[:8] + b"\x02\x03" + data[10:]  # these two header bytes differ between Python versions
+    return write_raw(folder, name, data)
+
+
+def write_raw(folder, name, data):
+    """Stores bytes as they are."""
     digest = hashlib.sha256(data).hexdigest()
     path = Path(folder) / "files" / f"{name}.{digest[:12]}.pack"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -21,11 +26,20 @@ def write_file(folder, name, document):
     return {"path": f"../files/{path.name}", "size": len(data), "sha256": digest}
 
 
-def read_file(meta_path, entry):
+def entries(meta):
+    """All files of a version, the parts of the street map included."""
+    return [*meta["files"].values(), *meta.get("streets", {}).get("parts", [])]
+
+
+def read_raw(meta_path, entry):
     data = (Path(meta_path).parent / entry["path"]).read_bytes()
     if len(data) != entry["size"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
         raise ValueError(f"damaged file {entry['path']}")
-    return json.loads(gzip.decompress(data))
+    return data
+
+
+def read_file(meta_path, entry):
+    return json.loads(gzip.decompress(read_raw(meta_path, entry)))
 
 
 def undelta(values):

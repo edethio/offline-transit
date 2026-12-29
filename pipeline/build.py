@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import calendar, pack, poi, timetable
+from . import calendar, pack, poi, streets as street_map, timetable
 from .config import load_adapter
 from .feed import FeedError, read_gtfs, validate, write_gtfs
 
@@ -28,9 +28,10 @@ def previous_meta(root, city_id):
     return None
 
 
-def build_city(config, sources, root, today, dump=None, places=None):
+def build_city(config, sources, root, today, dump=None, places=None, streets=None):
     """sources: feed name -> downloaded file or folder. places: result of poi.fetch(),
-    or KEEP to use the places of the previous pack again.
+    or KEEP to use the places of the previous pack again. streets: result of streets.fetch(). Without
+    it the street map of the previous pack stays.
     Returns (meta, changed)."""
     adapter = load_adapter(config)
     if adapter:
@@ -81,6 +82,14 @@ def build_city(config, sources, root, today, dump=None, places=None):
         "sources": config["sources"], "notices": _json_dates(config.get("notices", [])),
         "counts": counts, "files": files,
     }
+    # Not in `files`: the app loads the street map only on request
+    if streets:
+        meta["streets"] = street_map.split(streets, config["streets"]["bbox"], lambda part: pack.write_raw(folder, "streets", part))
+        before = (old or {}).get("streets", {}).get("size", 0)
+        if meta["streets"]["size"] < before * (1 - MAX_LOSS):
+            raise FeedError(f"the street map shrank from {before} to {meta['streets']['size']} bytes")
+    elif old and "streets" in old and config.get("streets"):
+        meta["streets"] = old["streets"]
     if old and {k: v for k, v in old.items() if k not in ("version", "builtAt")} == json.loads(json.dumps(meta)):
         return old, False
     number = 1

@@ -29,6 +29,8 @@ def verify(root, city_id):
     meta = json.loads(data)
     for file in meta["files"].values():
         pack.read_file(root / entry["meta"]["path"], file)
+    for part in meta.get("streets", {}).get("parts", []):
+        pack.read_raw(root / entry["meta"]["path"], part)
     return meta
 
 
@@ -40,7 +42,7 @@ def prune(root, city_id):
     for old in versions[:-KEEP]:
         shutil.rmtree(old)
     used = {Path(f["path"]).name for v in versions[-KEEP:]
-            for f in json.loads((v / "meta.json").read_text())["files"].values()}
+            for f in pack.entries(json.loads((v / "meta.json").read_text()))}
     for file in (folder / "files").iterdir():
         if file.name not in used:
             file.unlink()
