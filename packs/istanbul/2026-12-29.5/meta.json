@@ -1,5 +1,5 @@
 {
- "version": "2026-12-29.2",
+ "version": "2026-12-29.5",
  "builtAt": "2026-12-29",
  "schemaVersion": 1,
  "city": "istanbul",
@@ -33,6 +33,14 @@
    "licence": "ODbL 1.0",
    "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
    "attribution": "© OpenStreetMap contributors"
+  },
+  {
+   "name": "Restaurants, sights and shops",
+   "onMap": false,
+   "url": "https://overturemaps.org",
+   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0",
+   "licenceUrl": "https://docs.overturemaps.org/attribution/",
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened."
   }
  ],
  "notices": [
@@ -57,27 +65,34 @@
   "lines": 832,
   "patterns": 2745,
   "trips": 134323,
-  "skippedTrips": 0
+  "skippedTrips": 0,
+  "places": 93802
  },
  "files": {
   "timetable": {
-   "path": "../files/timetable.ae53e34eec69.pack",
+   "path": "../files/timetable.54f5bca71625.pack",
    "size": 598744,
-   "sha256": "ae53e34eec692e18bec9af4d72065681df68f17bf65b6eab163617de1ce9bbec",
+   "sha256": "54f5bca716250959177bd31dad1c70f5cd6e97d051ef94356a72612ab00b5f3f",
    "required": true
   },
   "walk": {
-   "path": "../files/walk.7fd299b70fe3.pack",
+   "path": "../files/walk.ec9ac19c5672.pack",
    "size": 8692,
-   "sha256": "7fd299b70fe34821e03030973388c12cdbdb74b018570378315ae339b435fb5f",
+   "sha256": "ec9ac19c567297c243b9431f62e0c482193f7b8d3d3cb561093d9b6d246db933",
    "required": true
   },
   "map": {
-   "path": "../files/map.a664ec1aefb5.pack",
+   "path": "../files/map.ddeb0aae4f9b.pack",
    "size": 639705,
-   "sha256": "a664ec1aefb5cd61f363f22925e4c1a11263ed20a69ce19217fbfbfc5db41c0f",
+   "sha256": "ddeb0aae4f9b836b4836948c8f0b59541114710f5232d1e70c59488846fb4044",
    "required": false,
    "kind": "raster"
+  },
+  "poi": {
+   "path": "../files/poi.a5332f153742.pack",
+   "size": 1197746,
+   "sha256": "a5332f153742ebfa0ff57cce9176be01e16c880c546e75388ae79929a61e50a4",
+   "required": false
   }
  }
 }

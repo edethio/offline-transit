@@ -12,13 +12,13 @@
     30.1,
     41.7
    ],
-   "version": "2026-12-29.4",
+   "version": "2026-12-29.5",
    "packSchema": 1,
    "validUntil": "2026-12-31",
    "meta": {
-    "path": "packs/istanbul/2026-12-29.4/meta.json",
+    "path": "packs/istanbul/2026-12-29.5/meta.json",
     "size": 2662,
-    "sha256": "8cd46d53e382f20c8a1662489930f1e0d02563ca736789be1fce873f52128cfd"
+    "sha256": "e6b520a4050aa7cc85fcb877d43dc64e8313da79377a2ff493eb311e2e51574d"
    },
    "downloadSize": {
     "timetable": 1805182,
