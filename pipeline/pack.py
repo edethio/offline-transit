@@ -13,6 +13,7 @@ def dumps(document):
 def write_file(folder, name, document):
     """Compress reproducibly, so that equal content always has an equal hash."""
     data = gzip.compress(dumps(document), 9, mtime=0)
+    data = data[:8] + b"\x02\x03" + data[10:]  # these two header bytes differ between Python versions
     digest = hashlib.sha256(data).hexdigest()
     path = Path(folder) / "files" / f"{name}.{digest[:12]}.pack"
     path.parent.mkdir(parents=True, exist_ok=True)
