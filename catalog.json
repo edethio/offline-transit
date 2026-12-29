@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "cities": [
+  {
+   "id": "istanbul",
+   "name": "Istanbul",
+   "localName": "İstanbul",
+   "country": "TR",
+   "bbox": [
+    27.9,
+    40.7,
+    30.1,
+    41.7
+   ],
+   "version": "2026-12-29.2",
+   "packSchema": 1,
+   "validUntil": "2026-12-31",
+   "meta": {
+    "path": "packs/istanbul/2026-12-29.2/meta.json",
+    "size": 2082,
+    "sha256": "a5549f065860bd7d5b565908d8840f174257fb0e8f0ae0bf1fe3416b9ed0026e"
+   },
+   "downloadSize": {
+    "timetable": 607436,
+    "map": 639705
+   }
+  }
+ ]
+}
