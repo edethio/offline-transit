@@ -1,5 +1,5 @@
 {
- "version": "2026-12-29.5",
+ "version": "2026-12-29.8",
  "builtAt": "2026-12-29",
  "schemaVersion": 1,
  "city": "istanbul",
@@ -38,9 +38,9 @@
    "name": "Restaurants, sights and shops",
    "onMap": false,
    "url": "https://overturemaps.org",
-   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0",
+   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0",
    "licenceUrl": "https://docs.overturemaps.org/attribution/",
-   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened."
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Sights, squares, parks and districts: © OpenStreetMap contributors, ODbL 1.0."
   }
  ],
  "notices": [
@@ -66,7 +66,7 @@
   "patterns": 2745,
   "trips": 134323,
   "skippedTrips": 0,
-  "places": 93802
+  "places": 328721
  },
  "files": {
   "timetable": {
@@ -89,10 +89,11 @@
    "kind": "raster"
   },
   "poi": {
-   "path": "../files/poi.a5332f153742.pack",
-   "size": 1197746,
-   "sha256": "a5332f153742ebfa0ff57cce9176be01e16c880c546e75388ae79929a61e50a4",
-   "required": false
+   "path": "../files/poi.2ddd048c603d.pack",
+   "size": 4672432,
+   "sha256": "2ddd048c603d23f94751bce9a8e8a1845277e90cb98958f387ef435790509669",
+   "required": false,
+   "source": "2026-12-16.0/2"
   }
  }
 }
