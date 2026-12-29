@@ -1,6 +1,6 @@
 # Offline Transit
 
-Offline public transport maps and route search for cities you travel to. This repository holds the built app and its city packs, nothing else.
+Offline public transport maps and route search for cities you travel to. This repository holds the built app, its city packs and the code that rebuilds the packs every night (`pipeline/`, `cities/`).
 
 ## Data sources
 - [IETT GTFS (bus and Metrobus)](https://data.ibb.gov.tr/dataset/iett-gtfs-verisi): Istanbul Metropolitan Municipality, IETT. Adapted: names cleaned, times between terminals estimated. Licence: [CC BY 4.0, IMM Open Data License](https://data.ibb.gov.tr/license)

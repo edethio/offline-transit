@@ -1,0 +1,76 @@
+name: Istanbul
+localName: İstanbul
+country: TR
+timeZone: Europe/Istanbul
+locale: tr
+center: [28.985, 41.025]           # lon, lat
+bbox: [27.9, 40.7, 30.1, 41.7]     # west, south, east, north
+
+feeds:
+  # Mirror of the official open data portal, which offers loose CSV files only.
+  iett:
+    url: https://raw.githubusercontent.com/luna-cant-code/istanbul-gtfs/HEAD/istanbul-gtfs.zip
+  # Metro, tram, funicular, Marmaray, ferries: lines and frequencies, no timetable.
+  rail:
+    url: https://raw.githubusercontent.com/rahimov0/vapur-istanbul/HEAD/data/transit.json
+
+sources:
+  - name: IETT GTFS (bus and Metrobus)
+    url: https://data.ibb.gov.tr/dataset/iett-gtfs-verisi
+    licence: CC BY 4.0, IMM Open Data License
+    licenceUrl: https://data.ibb.gov.tr/license
+    attribution: "Istanbul Metropolitan Municipality, IETT. Adapted: names cleaned, times between terminals estimated."
+  - name: Rail and ferry lines, map
+    url: https://github.com/rahimov0/vapur-istanbul
+    licence: ODbL 1.0
+    licenceUrl: https://opendatacommons.org/licenses/odbl/1-0/
+    attribution: "© OpenStreetMap contributors"
+
+  - name: Restaurants, sights and shops
+    onMap: false                     # named under More, not on the map
+    url: https://overturemaps.org
+    licence: CDLA Permissive 2.0, Apache 2.0, CC0 1.0
+    licenceUrl: https://docs.overturemaps.org/attribution/
+    attribution: "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened."
+
+# Search for restaurants, sights and shops, from Overture Maps.
+places: true
+
+# The IETT feed has no calendar_dates.txt. Religious holidays are not listed yet.
+holidays:
+  - {date: 2027-01-01, name: New Year's Day, runsAs: sunday, feeds: [iett]}
+
+notices:
+  - text: "M7 is shown as closed between Mecidiyeköy and Çağlayan. This is not officially confirmed."
+    severity: info
+    lines: ["rail:M7"]
+    from: 2026-12-01
+    until: 2027-03-31
+  - text: "New Year's Eve: roads around Taksim were closed from the afternoon last year. Prefer the metro."
+    severity: warning
+    from: 2026-12-31
+    until: 2026-12-31
+
+walk: assets/walk.json
+map:
+  images:
+    - {file: assets/wide_0_0.webp, layer: 0, bbox: [28.638963, 41.079998, 29.019995, 41.368416]}
+    - {file: assets/wide_1_0.webp, layer: 0, bbox: [29.019995, 41.079998, 29.401028, 41.368416]}
+    - {file: assets/wide_0_1.webp, layer: 0, bbox: [28.638963, 40.79158, 29.019995, 41.079998]}
+    - {file: assets/wide_1_1.webp, layer: 0, bbox: [29.019995, 40.79158, 29.401028, 41.079998]}
+    - {file: assets/core_0_0.webp, layer: 1, bbox: [28.904983, 41.082855, 28.954994, 41.12071]}
+    - {file: assets/core_1_0.webp, layer: 1, bbox: [28.954994, 41.082855, 29.005004, 41.12071]}
+    - {file: assets/core_2_0.webp, layer: 1, bbox: [29.005004, 41.082855, 29.055015, 41.12071]}
+    - {file: assets/core_3_0.webp, layer: 1, bbox: [29.055015, 41.082855, 29.105025, 41.12071]}
+    - {file: assets/core_0_1.webp, layer: 1, bbox: [28.904983, 41.045, 28.954994, 41.082855]}
+    - {file: assets/core_1_1.webp, layer: 1, bbox: [28.954994, 41.045, 29.005004, 41.082855]}
+    - {file: assets/core_2_1.webp, layer: 1, bbox: [29.005004, 41.045, 29.055015, 41.082855]}
+    - {file: assets/core_3_1.webp, layer: 1, bbox: [29.055015, 41.045, 29.105025, 41.082855]}
+    - {file: assets/core_0_2.webp, layer: 1, bbox: [28.904983, 41.007145, 28.954994, 41.045]}
+    - {file: assets/core_1_2.webp, layer: 1, bbox: [28.954994, 41.007145, 29.005004, 41.045]}
+    - {file: assets/core_2_2.webp, layer: 1, bbox: [29.005004, 41.007145, 29.055015, 41.045]}
+    - {file: assets/core_3_2.webp, layer: 1, bbox: [29.055015, 41.007145, 29.105025, 41.045]}
+    - {file: assets/core_0_3.webp, layer: 1, bbox: [28.904983, 40.96929, 28.954994, 41.007145]}
+    - {file: assets/core_1_3.webp, layer: 1, bbox: [28.954994, 40.96929, 29.005004, 41.007145]}
+    - {file: assets/core_2_3.webp, layer: 1, bbox: [29.005004, 40.96929, 29.055015, 41.007145]}
+    - {file: assets/core_3_3.webp, layer: 1, bbox: [29.055015, 40.96929, 29.105025, 41.007145]}

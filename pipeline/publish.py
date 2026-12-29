@@ -1,0 +1,87 @@
+"""Daily run: rebuilds every city in a published site and keeps the old pack if anything is wrong.
+
+python3 -m pipeline.publish <site folder>. Exit code 1 if a city could not be refreshed. The site is
+then still complete, because a pack becomes visible only after it was read back successfully.
+"""
+import hashlib
+import json
+import shutil
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import pack
+from .build import build_city, previous_meta
+from .config import CITIES, load_city
+from .fetch import fetch_feeds, fetch_places
+
+KEEP = 2  # versions on the server, so that a running download can finish
+
+
+def verify(root, city_id):
+    """Reads the published version back, as the app will."""
+    entry = next(c for c in json.loads((root / "catalog.json").read_text())["cities"] if c["id"] == city_id)
+    data = (root / entry["meta"]["path"]).read_bytes()
+    if len(data) != entry["meta"]["size"] or hashlib.sha256(data).hexdigest() != entry["meta"]["sha256"]:
+        raise ValueError("meta.json does not match the catalog")
+    meta = json.loads(data)
+    for file in meta["files"].values():
+        pack.read_file(root / entry["meta"]["path"], file)
+    return meta
+
+
+def prune(root, city_id):
+    """Deletes versions and files that neither the current nor the previous version uses."""
+    folder = root / "packs" / city_id
+    number = lambda p: (p.name.split(".")[0], int(p.name.split(".")[1]))
+    versions = sorted((p for p in folder.iterdir() if (p / "meta.json").exists()), key=number)
+    for old in versions[:-KEEP]:
+        shutil.rmtree(old)
+    used = {Path(f["path"]).name for v in versions[-KEEP:]
+            for f in json.loads((v / "meta.json").read_text())["files"].values()}
+    for file in (folder / "files").iterdir():
+        if file.name not in used:
+            file.unlink()
+
+
+def refresh(root, city_id, downloads, today=None):
+    """Builds in a copy and moves the result over only when it is sound. Returns (meta, changed)."""
+    config = load_city(city_id)
+    today = today or datetime.now(ZoneInfo(config["timeZone"])).date()
+    feeds, places = fetch_feeds(config, downloads, True), fetch_places(config, downloads, True)
+    before = previous_meta(root, city_id)
+    if before and config.get("places") and places is None:
+        raise ValueError("the places are missing")
+    with tempfile.TemporaryDirectory() as folder:
+        draft = Path(folder) / "site"
+        draft.mkdir()
+        if (root / "catalog.json").exists():
+            shutil.copy(root / "catalog.json", draft)
+            shutil.copytree(root / "packs", draft / "packs")
+        meta, changed = build_city(config, feeds, draft, today, places=places)
+        if changed:
+            verify(draft, city_id)
+            prune(draft, city_id)
+            shutil.copytree(draft / "packs", root / "packs", dirs_exist_ok=True)
+            shutil.copy(draft / "catalog.json", root)
+            prune(root, city_id)
+    return meta, changed
+
+
+def main(root):
+    failed = False
+    for city in sorted(p.parent.name for p in CITIES.glob("*/city.yml")):
+        try:
+            with tempfile.TemporaryDirectory() as downloads:
+                meta, changed = refresh(root, city, downloads)
+            print(f"{city}: {'new version' if changed else 'unchanged'} {meta['version']}, valid until {meta['validUntil']}")
+        except Exception as error:  # one broken city must not stop the others
+            failed = True
+            print(f"{city}: not updated, the old version stays. {type(error).__name__}: {error}")
+    sys.exit(failed)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

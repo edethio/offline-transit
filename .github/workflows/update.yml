@@ -1,0 +1,47 @@
+# Runs in the public repository. Copied there by scripts/release.py.
+name: Update city packs
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  issues: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: The daily update failed, the old timetable stays online
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt}
+      - run: pip install -r pipeline/requirements.txt
+      - id: build
+        run: |
+          set +e
+          python -m pipeline.publish . > /tmp/report.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat /tmp/report.txt
+      - name: Publish what changed
+        run: |
+          git add catalog.json packs
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Update city packs"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report a problem once
+        if: always()
+        run: |
+          open=$(gh issue list --state open --json number,title --jq ".[] | select(.title == env.TITLE) | .number" | head -1)
+          if [ "${{ steps.build.outputs.code }}" = "0" ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "The update works again."; fi
+          elif [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --body "$( (echo '```'; tail -c 3000 /tmp/report.txt; echo '```') 2>/dev/null || echo 'See the log of the workflow.')"
+          fi
