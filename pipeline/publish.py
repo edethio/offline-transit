@@ -12,8 +12,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import pack
-from .build import build_city, previous_meta
+from . import pack, poi
+from .build import KEEP as KEEP_PLACES, build_city, previous_meta
 from .config import CITIES, load_city
 from .fetch import fetch_feeds, fetch_places
 
@@ -50,10 +50,17 @@ def refresh(root, city_id, downloads, today=None):
     """Builds in a copy and moves the result over only when it is sound. Returns (meta, changed)."""
     config = load_city(city_id)
     today = today or datetime.now(ZoneInfo(config["timeZone"])).date()
-    feeds, places = fetch_feeds(config, downloads, True), fetch_places(config, downloads, True)
-    before = previous_meta(root, city_id)
-    if before and config.get("places") and places is None:
-        raise ValueError("the places are missing")
+    feeds, before, places = fetch_feeds(config, downloads, True), previous_meta(root, city_id), None
+    if config.get("places"):
+        # The source appears once a month and is large, so load it only when it is new.
+        known = ((before or {}).get("files", {}).get("poi") or {}).get("source")
+        try:
+            places = KEEP_PLACES if known and known == poi.version(poi.latest_release()) else fetch_places(config, downloads, True)
+        except Exception as error:
+            if not known:
+                raise
+            print("Places not refreshed:", error)
+            places = KEEP_PLACES
     with tempfile.TemporaryDirectory() as folder:
         draft = Path(folder) / "site"
         draft.mkdir()

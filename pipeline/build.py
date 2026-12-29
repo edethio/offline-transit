@@ -8,6 +8,7 @@ from .feed import FeedError, read_gtfs, validate, write_gtfs
 
 SCHEMA = 1
 MAX_LOSS = 0.20
+KEEP = "keep"
 
 
 def check_counts(new, old):
@@ -28,7 +29,8 @@ def previous_meta(root, city_id):
 
 
 def build_city(config, sources, root, today, dump=None, places=None):
-    """sources: feed name -> downloaded file or folder. places: result of poi.fetch().
+    """sources: feed name -> downloaded file or folder. places: result of poi.fetch(),
+    or KEEP to use the places of the previous pack again.
     Returns (meta, changed)."""
     adapter = load_adapter(config)
     if adapter:
@@ -58,11 +60,15 @@ def build_city(config, sources, root, today, dump=None, places=None):
         files["map"] = {**pack.write_file(folder, "map", pack.raster_map(config)),
                         "required": False, "kind": "raster"}
 
-    if places:
+    if places == KEEP:
+        counts["places"], files["poi"] = old["counts"]["places"], old["files"]["poi"]
+    elif places:
         stops = document["stops"]
-        found = poi.build(places, list(zip((v / 1e5 for v in pack.undelta(stops["lat"])), (v / 1e5 for v in pack.undelta(stops["lon"])))))
+        found = poi.build(places, list(zip((v / 1e5 for v in pack.undelta(stops["lat"])), (v / 1e5 for v in pack.undelta(stops["lon"])))),
+                          config.get("landmarks", []))
         counts["places"] = len(found["name"])
-        files["poi"] = {**pack.write_file(folder, "poi", found), "required": False}
+        files["poi"] = {**pack.write_file(folder, "poi", found), "required": False,
+                        "source": poi.version(found["release"])}
         if old:
             check_counts(counts, old["counts"])
 

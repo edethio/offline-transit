@@ -5,6 +5,6 @@ Offline public transport maps and route search for cities you travel to. This re
 ## Data sources
 - [IETT GTFS (bus and Metrobus)](https://data.ibb.gov.tr/dataset/iett-gtfs-verisi): Istanbul Metropolitan Municipality, IETT. Adapted: names cleaned, times between terminals estimated. Licence: [CC BY 4.0, IMM Open Data License](https://data.ibb.gov.tr/license)
 - [Rail and ferry lines, map](https://github.com/rahimov0/vapur-istanbul): © OpenStreetMap contributors Licence: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
-- [Restaurants, sights and shops](https://overturemaps.org): Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Licence: [CDLA Permissive 2.0, Apache 2.0, CC0 1.0](https://docs.overturemaps.org/attribution/)
+- [Restaurants, sights and shops](https://overturemaps.org): Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Sights, squares, parks and districts: © OpenStreetMap contributors, ODbL 1.0. Licence: [CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0](https://docs.overturemaps.org/attribution/)
 
 The data was converted and simplified. Times between timepoints are estimates. No warranty, and not an official service of any transport operator.

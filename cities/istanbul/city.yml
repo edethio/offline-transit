@@ -29,12 +29,18 @@ sources:
   - name: Restaurants, sights and shops
     onMap: false                     # named under More, not on the map
     url: https://overturemaps.org
-    licence: CDLA Permissive 2.0, Apache 2.0, CC0 1.0
+    licence: CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0
     licenceUrl: https://docs.overturemaps.org/attribution/
-    attribution: "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened."
+    attribution: "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Sights, squares, parks and districts: © OpenStreetMap contributors, ODbL 1.0."
 
 # Search for restaurants, sights and shops, from Overture Maps.
 places: true
+# Sights that Overture lacks or puts in the wrong place. at: [lon, lat]
+landmarks:
+  - {name: Topkapı Sarayı, other: [Topkapi Palace, Topkapi-Palast], at: [28.9834, 41.0115]}
+  - {name: Yerebatan Sarnıcı, other: [Basilica Cistern, Yerebatan-Zisterne], at: [28.9779, 41.0084]}
+  - {name: Kız Kulesi, other: [Maiden's Tower, Mädchenturm], at: [29.0041, 41.0211]}
+  - {name: İstiklal Caddesi, other: [Istiklal Street], at: [28.9777, 41.0341]}
 
 # The IETT feed has no calendar_dates.txt. Religious holidays are not listed yet.
 holidays:
