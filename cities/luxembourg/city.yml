@@ -1,0 +1,37 @@
+# The whole country as one pack.
+name: Luxembourg
+localName: Lëtzebuerg
+names: {en: Luxembourg, de: Luxemburg, fr: Luxembourg}
+country: LU
+timeZone: Europe/Luxembourg
+locale: lb
+center: [6.13, 49.61]             # lon, lat
+bbox: [5.70, 49.42, 6.56, 50.21]  # west, south, east, north
+
+feeds:
+  national:
+    url: https://data.public.lu/fr/datasets/r/41ca1930-761a-42c3-a297-72facd2ad43e # mdb-3132 is an older copy
+
+places: true
+
+sources:
+  - name: National timetable
+    url: https://data.public.lu/en/datasets/horaires-et-arrets-des-transport-publics-gtfs/
+    licence: CC BY 4.0
+    licenceUrl: https://creativecommons.org/licenses/by/4.0/
+    attribution: "Administration des transports publics, Luxembourg. Adapted: names shortened."
+  - name: Restaurants, hotels and sights
+    url: https://overturemaps.org
+    licence: CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0
+    licenceUrl: https://docs.overturemaps.org/attribution/
+    attribution: "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0."
+    onMap: false
+  - name: Detailed street map
+    url: https://protomaps.com
+    licence: ODbL 1.0
+    licenceUrl: https://opendatacommons.org/licenses/odbl/1-0/
+    attribution: "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the country, buildings and shops left out."
+
+streets:
+  url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles
+  bbox: [5.70, 49.42, 6.56, 50.21]

@@ -1,0 +1,37 @@
+# A clean GTFS feed needs this file only.
+name: Nuremberg
+localName: Nürnberg
+names: {en: Nuremberg, de: Nürnberg, fr: Nuremberg}
+country: DE
+timeZone: Europe/Berlin
+locale: de
+center: [11.0775, 49.4530]         # lon, lat
+bbox: [10.85, 49.33, 11.30, 49.63] # west, south, east, north
+
+feeds:
+  vgn:
+    url: https://www.vgn.de/opendata/GTFS.zip # mdb-858 is an older copy
+
+places: true
+
+sources:
+  - name: VGN timetable
+    url: https://www.vgn.de/web-entwickler/open-data/
+    licence: CC BY 3.0 DE
+    licenceUrl: https://creativecommons.org/licenses/by/3.0/de/
+    attribution: "VGN – Verkehrsverbund Großraum Nürnberg GmbH. Adapted: cut to the city."
+  - name: Restaurants, hotels and sights
+    url: https://overturemaps.org
+    licence: CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0
+    licenceUrl: https://docs.overturemaps.org/attribution/
+    attribution: "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0."
+    onMap: false
+  - name: Detailed street map
+    url: https://protomaps.com
+    licence: ODbL 1.0
+    licenceUrl: https://opendatacommons.org/licenses/odbl/1-0/
+    attribution: "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the city, buildings and shops left out."
+
+streets:
+  url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles
+  bbox: [10.85, 49.33, 11.30, 49.63]

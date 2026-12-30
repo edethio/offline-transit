@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 from . import pack, poi
 from .build import KEEP as KEEP_PLACES, build_city, previous_meta
 from .config import load_city, published
-from .fetch import fetch_feeds, fetch_places
+from .fetch import fetch_feeds, fetch_places, fetch_streets
 
 KEEP = 2  # versions on the server, so that a running download can finish
 
@@ -65,13 +65,14 @@ def refresh(root, city_id, downloads, today=None):
                 raise
             print("Places not refreshed:", error)
             places = KEEP_PLACES
+    streets = None if before else fetch_streets(config, downloads)  # large and changes rarely: only for a new city
     with tempfile.TemporaryDirectory() as folder:
         draft = Path(folder) / "site"
         draft.mkdir()
         if (root / "catalog.json").exists():
             shutil.copy(root / "catalog.json", draft)
             shutil.copytree(root / "packs", draft / "packs")
-        meta, changed = build_city(config, feeds, draft, today, places=places)
+        meta, changed = build_city(config, feeds, draft, today, places=places, streets=streets)
         if changed:
             verify(draft, city_id)
             prune(draft, city_id)
