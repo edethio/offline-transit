@@ -1,0 +1,22 @@
+name: Vienna
+localName: Wien
+country: AT
+timeZone: Europe/Vienna
+locale: de
+center: [16.3647, 48.202]
+bbox: [16.027, 47.977, 16.702, 48.427]
+feeds:
+  feed1: {url: 'https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip'}
+places: true
+sources:
+- {name: 'Timetable Wiener Lokalbahnen (WLB), Wiener Linien', url: 'https://www.wienerlinien.at/open-data', licence: CC BY 4.0, licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  attribution: 'Wiener Linien, Stadt Wien (data.wien.gv.at). Adapted: cut to the city, missing times estimated.'}
+- {name: 'Restaurants, hotels and sights', onMap: false, url: 'https://overturemaps.org', licence: 'CDLA Permissive 2.0, Apache 2.0, CC0 1.0,
+    ODbL 1.0', licenceUrl: 'https://docs.overturemaps.org/attribution/', attribution: 'Overture Maps Foundation. Includes data from Meta, Foursquare,
+    Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0.'}
+- {name: Detailed street map, url: 'https://protomaps.com', licence: ODbL 1.0, licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/', attribution: '©
+    OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the area, buildings and shops left out.'}
+streets:
+  url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles
+  bbox: [16.027, 47.977, 16.702, 48.427]
+names: {en: Vienna, de: Wien, fr: Vienne}

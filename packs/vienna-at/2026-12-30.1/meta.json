@@ -1,0 +1,136 @@
+{
+ "version": "2026-12-30.1",
+ "builtAt": "2026-12-30",
+ "schemaVersion": 1,
+ "city": "vienna-at",
+ "name": "Vienna",
+ "timeZone": "Europe/Vienna",
+ "locale": "de",
+ "center": [
+  16.3647,
+  48.202
+ ],
+ "bbox": [
+  16.027,
+  47.977,
+  16.702,
+  48.427
+ ],
+ "validFrom": "2026-12-13",
+ "validUntil": "2027-12-11",
+ "extrapolatedUntil": "2028-03-10",
+ "sources": [
+  {
+   "name": "Timetable Wiener Lokalbahnen (WLB), Wiener Linien",
+   "url": "https://www.wienerlinien.at/open-data",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Wiener Linien, Stadt Wien (data.wien.gv.at). Adapted: cut to the city, missing times estimated."
+  },
+  {
+   "name": "Restaurants, hotels and sights",
+   "onMap": false,
+   "url": "https://overturemaps.org",
+   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0",
+   "licenceUrl": "https://docs.overturemaps.org/attribution/",
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0."
+  },
+  {
+   "name": "Detailed street map",
+   "url": "https://protomaps.com",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the area, buildings and shops left out."
+  }
+ ],
+ "notices": [],
+ "counts": {
+  "stops": 4231,
+  "lines": 517,
+  "patterns": 2495,
+  "trips": 178371,
+  "skippedTrips": 0,
+  "places": 103686,
+  "hours": 14491
+ },
+ "files": {
+  "timetable": {
+   "path": "../files/timetable.1d92b4709287.pack",
+   "size": 638485,
+   "sha256": "1d92b4709287e0d9b7fca8fdebc1c941ec576e8d82bdd8a2f4b1e8ad4c0c94d1",
+   "required": true
+  },
+  "walk": {
+   "path": "../files/walk.bd397650bbc1.pack",
+   "size": 15170,
+   "sha256": "bd397650bbc1538a1b9b650a551055f96042c78ea78afdd33e00e1a12f9b7a12",
+   "required": true
+  },
+  "roads": {
+   "path": "../files/roads.b396eaecbb5f.pack",
+   "size": 184831,
+   "sha256": "b396eaecbb5f7759f33ba5a9b52dc37011950d73ff107c530a89d193a40d0045",
+   "required": false
+  },
+  "poi": {
+   "path": "../files/poi.039ee234d50a.pack",
+   "size": 1629226,
+   "sha256": "039ee234d50a0d353c32adfac4cfe35bcaa8a21f0bb72d8249e2d6c29d35318d",
+   "required": false,
+   "source": "2026-12-16.0/3"
+  }
+ },
+ "streets": {
+  "size": 25093849,
+  "date": "2026-03-31",
+  "maxZoom": 15,
+  "bbox": [
+   16.027,
+   47.977,
+   16.702,
+   48.427
+  ],
+  "parts": [
+   {
+    "path": "../files/streets.d25f589ad0c4.pack",
+    "size": 4000000,
+    "sha256": "d25f589ad0c4e8834da26ad0907c5bf4c74de47a91405f48a32eac820899acd8"
+   },
+   {
+    "path": "../files/streets.f476fdbd0ee9.pack",
+    "size": 4000000,
+    "sha256": "f476fdbd0ee981ac2718faa52af008e86a3e1e6e5bb8cdb35e75999bd917c699"
+   },
+   {
+    "path": "../files/streets.789dd0658feb.pack",
+    "size": 4000000,
+    "sha256": "789dd0658febd82770170bf1fcb12cf1b2cce20cb758d95628bae2af337844f9"
+   },
+   {
+    "path": "../files/streets.1a304232fadf.pack",
+    "size": 4000000,
+    "sha256": "1a304232fadfd27d7c44392c79a42417c4372c121fca0a97d6375ff4ba8fd314"
+   },
+   {
+    "path": "../files/streets.4a08c8726010.pack",
+    "size": 4000000,
+    "sha256": "4a08c8726010838b67649d82bdf665c6fb1d01ed42f4803e649030219839cd39"
+   },
+   {
+    "path": "../files/streets.cb6b2a9e3614.pack",
+    "size": 4000000,
+    "sha256": "cb6b2a9e361484b66953ad47d483af80c8b39d81808eeb56b7f0ef35c6545e3e"
+   },
+   {
+    "path": "../files/streets.47187b22e177.pack",
+    "size": 1093849,
+    "sha256": "47187b22e177f7bdaa8d556f8113ec3d2858a921668c2b988581175c29ade8f3"
+   }
+  ]
+ },
+ "names": {
+  "en": "Vienna",
+  "de": "Wien",
+  "fr": "Vienne"
+ }
+}
