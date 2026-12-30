@@ -54,11 +54,17 @@ holidays:
 
 notices:
   - text: "M7 is shown as closed between Mecidiyeköy and Çağlayan. This is not officially confirmed."
+    translations:
+      de: "Die M7 ist zwischen Mecidiyeköy und Çağlayan als gesperrt eingetragen. Offiziell bestätigt ist das nicht."
+      fr: "La M7 est indiquée comme fermée entre Mecidiyeköy et Çağlayan. Ce n’est pas confirmé officiellement."
     severity: info
     lines: ["rail:M7"]
     from: 2026-12-01
     until: 2027-03-31
   - text: "New Year's Eve: roads around Taksim were closed from the afternoon last year. Prefer the metro."
+    translations:
+      de: "Silvester: Letztes Jahr waren die Straßen rund um den Taksim-Platz ab dem Nachmittag gesperrt. Nimm lieber die Metro."
+      fr: "Saint-Sylvestre : l’an dernier, les rues autour de Taksim étaient fermées dès l’après-midi. Préférez le métro."
     severity: warning
     from: 2026-12-31
     until: 2026-12-31
