@@ -12,7 +12,7 @@ concurrency: update
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
       TITLE: The daily update failed, the old timetable stays online
@@ -27,9 +27,11 @@ jobs:
           python -m pipeline.publish . > /tmp/report.txt 2>&1
           echo "code=$?" >> "$GITHUB_OUTPUT"
           cat /tmp/report.txt
+      - name: The list of cities that can be requested
+        run: python -m pipeline.world . || echo "The list stays as it was"
       - name: Publish what changed
         run: |
-          git add catalog.json packs
+          git add catalog.json packs world.json
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

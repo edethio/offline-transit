@@ -106,6 +106,8 @@ def build_city(config, sources, root, today, dump=None, places=None, streets=Non
             raise FeedError(f"the street map shrank from {before} to {meta['streets']['size']} bytes")
     elif old and "streets" in old and config.get("streets"):
         meta["streets"] = old["streets"]
+    if config.get("names"):
+        meta["names"] = config["names"]
     if old and {k: v for k, v in old.items() if k not in ("version", "builtAt")} == json.loads(json.dumps(meta)):
         return old, False
     number = 1

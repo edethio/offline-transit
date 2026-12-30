@@ -1,0 +1,110 @@
+# Runs in the public repository. Copied there by scripts/release.py.
+# Anyone can write a request, so its text is only searched for the short name of a city, and the
+# job that loads and reads foreign files may not change anything. The label "publish", which only
+# the owner can set, publishes a city whose licence had to be checked by hand.
+name: City request
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      city: {description: "Short name, such as vienna-at", required: true}
+      publish: {description: "Publish even if a licence is not known", type: boolean, default: false}
+permissions: {}
+jobs:
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'opened' && contains(github.event.issue.body, 'City ID')) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      late: ${{ steps.limit.outputs.late }}
+    steps:
+      - id: limit
+        name: At most 10 requests a day
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          day=$(date -u +%F)
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/request.yml/runs?event=issues&created=%3E%3D$day&per_page=100" --jq '[.workflow_runs[] | select(.conclusion != "skipped")] | length')
+          if [ "${{ github.event.action }}" = opened ] && [ "$count" -gt 10 ]; then echo "late=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.limit.outputs.late != 'yes'
+        uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - if: steps.limit.outputs.late != 'yes'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt}
+      - if: steps.limit.outputs.late != 'yes'
+        env:
+          TEXT: ${{ github.event.issue.body }}
+          CITY: ${{ inputs.city }}
+        run: |
+          pip install -q -r pipeline/requirements.txt
+          if [ -n "$CITY" ]; then TEXT="City ID: $CITY"; fi
+          printf '%s' "$TEXT" > "$RUNNER_TEMP/request.txt"
+          python -m pipeline.request build --request "$RUNNER_TEMP/request.txt" --site . --draft "$RUNNER_TEMP/draft"
+          rm -rf "$RUNNER_TEMP/draft/downloads"
+      - if: steps.limit.outputs.late != 'yes'
+        uses: actions/upload-artifact@v4
+        with: {name: draft, path: "${{ runner.temp }}/draft", retention-days: 3}
+  answer:
+    needs: build
+    if: always() && needs.build.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ALLOWED: ${{ github.event.action == 'labeled' || inputs.publish }}
+    steps:
+      - name: Not built
+        if: needs.build.result != 'success' || needs.build.outputs.late == 'yes'
+        run: |
+          if [ "${{ needs.build.outputs.late }}" = yes ]; then text="Many cities were requested today. This one has to wait, the owner will start it later."
+          else text="The check stopped with an error. The owner will have a look."; fi
+          if [ -n "$ISSUE" ]; then gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$text"; else echo "$text"; fi
+      - if: needs.build.result == 'success' && needs.build.outputs.late != 'yes'
+        uses: actions/checkout@v4
+      - if: needs.build.result == 'success' && needs.build.outputs.late != 'yes'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt}
+      - if: needs.build.result == 'success' && needs.build.outputs.late != 'yes'
+        uses: actions/download-artifact@v4
+        with: {name: draft, path: "${{ runner.temp }}/draft"}
+      - name: Publish and answer
+        if: needs.build.result == 'success' && needs.build.outputs.late != 'yes'
+        run: |
+          draft="$RUNNER_TEMP/draft"; answer="$draft/answer.md"; reason=
+          if [ "$(jq .built "$draft/result.json")" != true ]; then reason="not planned"
+          elif [ "$(jq .clear "$draft/result.json")" = true ] || [ "$ALLOWED" = true ]; then
+            pip install -q -r pipeline/requirements.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            done=
+            for try in 1 2 3 4 5; do  # another run may have published meanwhile
+              git fetch -q origin main && git reset -q --hard origin/main && git clean -qfd
+              python -m pipeline.request merge --site . --draft "$draft"
+              git add catalog.json packs cities
+              git commit -qm "Add a requested city"
+              if git push -q origin HEAD:main; then done=yes; break; fi
+              sleep 10
+            done
+            [ -n "$done" ]
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            printf '\nIt is published and appears in the app within a few minutes.\n' >> "$answer"; reason=completed
+          else
+            printf '\nBefore it is published, the owner checks whether the licence allows it.\n' >> "$answer"
+          fi
+          cat "$answer" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body-file "$answer"
+            if [ -n "$reason" ]; then gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --reason "$reason"; fi
+          fi

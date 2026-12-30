@@ -66,8 +66,6 @@ def raster_map(config):
 
 
 def update_catalog(root, config, meta, meta_bytes, meta_path):
-    path = Path(root) / "catalog.json"
-    catalog = json.loads(path.read_text()) if path.exists() else {"schemaVersion": 1, "cities": []}
     entry = {
         "id": config["id"], "name": config["name"], "localName": config.get("localName", config["name"]),
         "country": config["country"], "bbox": config["bbox"], "version": meta["version"],
@@ -76,6 +74,14 @@ def update_catalog(root, config, meta, meta_bytes, meta_path):
         "downloadSize": {"timetable": sum(f["size"] for n, f in meta["files"].items() if n != "map"),
                          "map": meta["files"].get("map", {}).get("size", 0)},
     }
-    catalog["cities"] = sorted([c for c in catalog["cities"] if c["id"] != config["id"]] + [entry],
+    if config.get("names"):
+        entry["names"] = config["names"]
+    add_to_catalog(root, entry)
+
+
+def add_to_catalog(root, entry):
+    path = Path(root) / "catalog.json"
+    catalog = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"schemaVersion": 1, "cities": []}
+    catalog["cities"] = sorted([c for c in catalog["cities"] if c["id"] != entry["id"]] + [entry],
                                key=lambda c: c["name"])
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
