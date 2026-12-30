@@ -26,6 +26,35 @@
    }
   },
   {
+   "id": "luxembourg",
+   "name": "Luxembourg",
+   "localName": "Lëtzebuerg",
+   "country": "LU",
+   "bbox": [
+    5.7,
+    49.42,
+    6.56,
+    50.21
+   ],
+   "version": "2026-12-30.1",
+   "packSchema": 1,
+   "validUntil": "2027-07-02",
+   "meta": {
+    "path": "packs/luxembourg/2026-12-30.1/meta.json",
+    "size": 5231,
+    "sha256": "8fc199be510d4327b054f3f1a636d9409134cff0a47082175c9f27f2f2707c37"
+   },
+   "downloadSize": {
+    "timetable": 2875716,
+    "map": 0
+   },
+   "names": {
+    "en": "Luxembourg",
+    "de": "Luxemburg",
+    "fr": "Luxembourg"
+   }
+  },
+  {
    "id": "nuremberg",
    "name": "Nuremberg",
    "localName": "Nürnberg",
@@ -36,22 +65,51 @@
     11.3,
     49.63
    ],
-   "version": "2026-12-30.1",
+   "version": "2026-12-30.2",
    "packSchema": 1,
    "validUntil": "2027-12-11",
    "meta": {
-    "path": "packs/nuremberg/2026-12-30.1/meta.json",
-    "size": 3244,
-    "sha256": "2eeb2bd212ab563ad043c78fc14a5b0181814241b9308c04d88d4a1c99f5bae4"
+    "path": "packs/nuremberg/2026-12-30.2/meta.json",
+    "size": 3234,
+    "sha256": "b21d4abf42bacb8bea09ec49f334247444ecfcc7c1f5d6aa1ee5eb7d89b5e4b3"
    },
    "downloadSize": {
-    "timetable": 1252635,
+    "timetable": 1308180,
     "map": 0
    },
    "names": {
     "en": "Nuremberg",
     "de": "Nürnberg",
     "fr": "Nuremberg"
+   }
+  },
+  {
+   "id": "switzerland",
+   "name": "Switzerland",
+   "localName": "Schweiz",
+   "country": "CH",
+   "bbox": [
+    5.9,
+    45.8,
+    10.55,
+    47.85
+   ],
+   "version": "2026-12-31.1",
+   "packSchema": 1,
+   "validUntil": "2027-12-11",
+   "meta": {
+    "path": "packs/switzerland/2026-12-31.1/meta.json",
+    "size": 17261,
+    "sha256": "a4b067ac8bf485d777c76e27508b60b3bfb0c2ce6912846ca7ab1456e56aa34f"
+   },
+   "downloadSize": {
+    "timetable": 20040699,
+    "map": 0
+   },
+   "names": {
+    "en": "Switzerland",
+    "de": "Schweiz",
+    "fr": "Suisse"
    }
   },
   {

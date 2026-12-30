@@ -1,0 +1,551 @@
+{
+ "version": "2026-12-31.1",
+ "builtAt": "2026-12-31",
+ "schemaVersion": 1,
+ "city": "switzerland",
+ "name": "Switzerland",
+ "timeZone": "Europe/Zurich",
+ "locale": "de",
+ "center": [
+  8.5402,
+  47.3782
+ ],
+ "bbox": [
+  5.9,
+  45.8,
+  10.55,
+  47.85
+ ],
+ "validFrom": "2026-12-13",
+ "validUntil": "2027-12-11",
+ "extrapolatedUntil": "2028-03-10",
+ "sources": [
+  {
+   "name": "National timetable",
+   "url": "https://opentransportdata.swiss",
+   "licence": "Open use, source must be named",
+   "licenceUrl": "https://opentransportdata.swiss/en/terms-of-use/",
+   "attribution": "opentransportdata.swiss. Adapted: selected, names shortened."
+  },
+  {
+   "name": "Restaurants, hotels and sights",
+   "url": "https://overturemaps.org",
+   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0",
+   "licenceUrl": "https://docs.overturemaps.org/attribution/",
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0.",
+   "onMap": false
+  },
+  {
+   "name": "Detailed street map",
+   "url": "https://protomaps.com",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the country, buildings and shops left out."
+  }
+ ],
+ "notices": [],
+ "counts": {
+  "stops": 96724,
+  "lines": 4178,
+  "patterns": 45341,
+  "trips": 1223023,
+  "skippedTrips": 0,
+  "places": 855381,
+  "hours": 59368
+ },
+ "files": {
+  "timetable": {
+   "path": "../files/timetable.88ef36852269.pack",
+   "size": 3969567,
+   "sha256": "88ef3685226908e0a92fd462b705b82fa6ddcfb45a5328a73580422fee2ee9b4",
+   "required": true
+  },
+  "walk": {
+   "path": "../files/walk.7ebcd3d77e53.pack",
+   "size": 153335,
+   "sha256": "7ebcd3d77e53b6ea198f69b9df2f5a57df989ea60e714d2d6d315d95422617a1",
+   "required": true
+  },
+  "roads": {
+   "path": "../files/roads.78dcea143ad1.pack",
+   "size": 3303520,
+   "sha256": "78dcea143ad11e4738b1283749901876ef0fcea86f7a28e48adabc4af69ea282",
+   "required": false
+  },
+  "poi": {
+   "path": "../files/poi.2c28721223e3.pack",
+   "size": 12614277,
+   "sha256": "2c28721223e371c55f87a04f0f801f9ea388bbc642b252eca3b904b0b6a228dd",
+   "required": false,
+   "source": "2026-12-16.0/3"
+  }
+ },
+ "streets": {
+  "size": 357112762,
+  "date": "2026-03-31",
+  "maxZoom": 14,
+  "bbox": [
+   5.9,
+   45.8,
+   10.55,
+   47.85
+  ],
+  "parts": [
+   {
+    "path": "../files/streets.2d834578c933.pack",
+    "size": 4000000,
+    "sha256": "2d834578c933904ec9c8b4b92f0ce4c89309c45d16aac82d293bc305ca96f3d0"
+   },
+   {
+    "path": "../files/streets.e3a514fa9fbf.pack",
+    "size": 4000000,
+    "sha256": "e3a514fa9fbf71c80e0cd1b3c4079a15404dafcf5bdc1d624b3f6f00b18d52a0"
+   },
+   {
+    "path": "../files/streets.367357545fc9.pack",
+    "size": 4000000,
+    "sha256": "367357545fc9b481af68c8b0d1d265bb72f030b9559762100193e0f93c9f3807"
+   },
+   {
+    "path": "../files/streets.6af43d3d8f9b.pack",
+    "size": 4000000,
+    "sha256": "6af43d3d8f9b4b4e25af841106933ca30e4cdeaad149a1d710ad7127839c87ac"
+   },
+   {
+    "path": "../files/streets.50ca249b7cec.pack",
+    "size": 4000000,
+    "sha256": "50ca249b7ceccd2aed12c95538b79f1371b0a87b84047237acf58c184879c053"
+   },
+   {
+    "path": "../files/streets.a76039ae767c.pack",
+    "size": 4000000,
+    "sha256": "a76039ae767c05388f046b51f9b2d4dad2774c449ca836f6a19700d58855850c"
+   },
+   {
+    "path": "../files/streets.91f495a85c60.pack",
+    "size": 4000000,
+    "sha256": "91f495a85c60cf84c3369631694ed65669a832442bb34b43bdfd341b8202a407"
+   },
+   {
+    "path": "../files/streets.178d8228dfbf.pack",
+    "size": 4000000,
+    "sha256": "178d8228dfbfbef4dc8f6065d0731f0f5df2049817f64ab1c9ffe410e545bcf3"
+   },
+   {
+    "path": "../files/streets.6fc252246f85.pack",
+    "size": 4000000,
+    "sha256": "6fc252246f8548ea4572de82b2acf18b42f202c92b776a28082f24422f660f59"
+   },
+   {
+    "path": "../files/streets.320f929a22f9.pack",
+    "size": 4000000,
+    "sha256": "320f929a22f9783d61f263c0c2e9d7c03d65b90f2df192b1bcab2caf9b72838e"
+   },
+   {
+    "path": "../files/streets.3eed12afeccf.pack",
+    "size": 4000000,
+    "sha256": "3eed12afeccfe041c5ba6643c0c240befb9e99d621a49529b850deea970053ac"
+   },
+   {
+    "path": "../files/streets.ae6333baccc4.pack",
+    "size": 4000000,
+    "sha256": "ae6333baccc49d7994ae6e4a45c8c82c63afdb0eab42d31af115dceb8578e8ca"
+   },
+   {
+    "path": "../files/streets.be83aa92f199.pack",
+    "size": 4000000,
+    "sha256": "be83aa92f199c1c3ac2a3161febfa52bd33f5e84b0d021e507237dac20e9bea5"
+   },
+   {
+    "path": "../files/streets.d7fb3a43fef5.pack",
+    "size": 4000000,
+    "sha256": "d7fb3a43fef57aaf65510b77ae17480eff75091eebb330a3affdfbcabc774145"
+   },
+   {
+    "path": "../files/streets.b19bd9ffeccb.pack",
+    "size": 4000000,
+    "sha256": "b19bd9ffeccb8497c01c0cae2740bdc560f2f0a7dcecde92728db96afca2f54e"
+   },
+   {
+    "path": "../files/streets.5f0db2148544.pack",
+    "size": 4000000,
+    "sha256": "5f0db214854420a0c0f7cf29f64971f9081240f6747f02983bfa16953dd2b6ad"
+   },
+   {
+    "path": "../files/streets.f629e6c640ae.pack",
+    "size": 4000000,
+    "sha256": "f629e6c640ae8ddc667e4ba5b19f482f546b788f42bb71a0d7691d17ce6d3904"
+   },
+   {
+    "path": "../files/streets.42b451c9e756.pack",
+    "size": 4000000,
+    "sha256": "42b451c9e75637103961303a6765fa9588e8a570692fa074c4846c2a877c137e"
+   },
+   {
+    "path": "../files/streets.050339cce96b.pack",
+    "size": 4000000,
+    "sha256": "050339cce96b615d3b42a2f013670d84184276cf941dd3f67b4640fa9ac36dc1"
+   },
+   {
+    "path": "../files/streets.2434529d02b8.pack",
+    "size": 4000000,
+    "sha256": "2434529d02b8143c039e9119787936c01137cfa8fa83716fe98dc56f7fb64bbb"
+   },
+   {
+    "path": "../files/streets.262273cb2286.pack",
+    "size": 4000000,
+    "sha256": "262273cb2286fd6dfa0e5e640a55988b60c829ed34a2bceadde9e45a942ce1f3"
+   },
+   {
+    "path": "../files/streets.234dcd9ddc04.pack",
+    "size": 4000000,
+    "sha256": "234dcd9ddc0415f3a5e3bc78f9a7c251a0824d5471832a88ffc9c2a791695cf0"
+   },
+   {
+    "path": "../files/streets.bd7725162188.pack",
+    "size": 4000000,
+    "sha256": "bd7725162188a2d5792194512c774d32a85cc247a1ce5689bbf16a486facb043"
+   },
+   {
+    "path": "../files/streets.8bd2a8f41468.pack",
+    "size": 4000000,
+    "sha256": "8bd2a8f41468260922eef454e063f4cc5da82007cb8a06100da455ec5847195e"
+   },
+   {
+    "path": "../files/streets.437afcbe2503.pack",
+    "size": 4000000,
+    "sha256": "437afcbe2503c0c3ca57fc65378f10cd81f82bcd3c3a97411bd6ca75fce8dd0c"
+   },
+   {
+    "path": "../files/streets.957d8277ce6f.pack",
+    "size": 4000000,
+    "sha256": "957d8277ce6fdc7b80497e418d7f04021aa1221828b4ce02d07330f32f680f7b"
+   },
+   {
+    "path": "../files/streets.3a765b5ad6e2.pack",
+    "size": 4000000,
+    "sha256": "3a765b5ad6e2981f879c071cbbc8181e1fc2ff24da7579b26b27a088f567f8f2"
+   },
+   {
+    "path": "../files/streets.ebb659ed11a8.pack",
+    "size": 4000000,
+    "sha256": "ebb659ed11a8cfabd5ed2b3bbabdb1c3295b6b03411cd66282e14d260e4fa86c"
+   },
+   {
+    "path": "../files/streets.ffcbb0d31253.pack",
+    "size": 4000000,
+    "sha256": "ffcbb0d31253ee62fb1e5d7f0b22b3a3a761625bd90e45929805819a6c8f5633"
+   },
+   {
+    "path": "../files/streets.563fefb7143f.pack",
+    "size": 4000000,
+    "sha256": "563fefb7143f9946d10eb31039415f546a9d9e1bfafaa88ebd670d3132c511d5"
+   },
+   {
+    "path": "../files/streets.e44325d61931.pack",
+    "size": 4000000,
+    "sha256": "e44325d619313243ab628225c9de932dc964dded970b5283d60e6b40cfb7113c"
+   },
+   {
+    "path": "../files/streets.139c6fa00f1a.pack",
+    "size": 4000000,
+    "sha256": "139c6fa00f1a95db03097884ce7a0051fb36ec8372fd593bd176d26ec8d9d68d"
+   },
+   {
+    "path": "../files/streets.16f95bd6ff91.pack",
+    "size": 4000000,
+    "sha256": "16f95bd6ff918bc02f140049fe82fabd918d260a612e2fc79df4e2b32fd73f05"
+   },
+   {
+    "path": "../files/streets.e1b728a643a5.pack",
+    "size": 4000000,
+    "sha256": "e1b728a643a58e77a1fc4bf914c7dfe362cb887072d3c1b34ded54a49fa2de8b"
+   },
+   {
+    "path": "../files/streets.de4e126266fe.pack",
+    "size": 4000000,
+    "sha256": "de4e126266feab954e0066542ac7f632fdfd9a7bef1d17de832f73e771fce867"
+   },
+   {
+    "path": "../files/streets.f6b7f697437e.pack",
+    "size": 4000000,
+    "sha256": "f6b7f697437e22d667284ef81d078eca7968f729909adbe465971376982d799b"
+   },
+   {
+    "path": "../files/streets.e49b463a44ab.pack",
+    "size": 4000000,
+    "sha256": "e49b463a44aba0096ff4ac7f17233f560420387b48723d598b8f5b273ff814c3"
+   },
+   {
+    "path": "../files/streets.f3a366946a07.pack",
+    "size": 4000000,
+    "sha256": "f3a366946a07a5746717137a1c7f361fdf3de2ac84f7f22bc4425ef12426ccd9"
+   },
+   {
+    "path": "../files/streets.bed1a3baf215.pack",
+    "size": 4000000,
+    "sha256": "bed1a3baf2159ec72741902b81937177bc7e94be8937e6a26c71cac6bce86d5e"
+   },
+   {
+    "path": "../files/streets.92bab438207a.pack",
+    "size": 4000000,
+    "sha256": "92bab438207a7c12077c982e668251bc6e6f537a51077f5ac67eb6bafac52ac1"
+   },
+   {
+    "path": "../files/streets.32bda48252f0.pack",
+    "size": 4000000,
+    "sha256": "32bda48252f0b7de72b8890fe97aad56151ebefe3fc5e8009c5a6ca18c6aadb2"
+   },
+   {
+    "path": "../files/streets.0e1880ab6483.pack",
+    "size": 4000000,
+    "sha256": "0e1880ab64839594af4a1d5ba7250ab7f32d54c919bbb6851087b87fd575ece2"
+   },
+   {
+    "path": "../files/streets.c1046408e012.pack",
+    "size": 4000000,
+    "sha256": "c1046408e0128e47a2b5d017c669b8b37e77b0e89ae998313c07fb967b9342b1"
+   },
+   {
+    "path": "../files/streets.e8272055849e.pack",
+    "size": 4000000,
+    "sha256": "e8272055849e849427a674c5c885d001f7c0ea7d0435bba2b10d4cd763c4feda"
+   },
+   {
+    "path": "../files/streets.aca3762f4cc5.pack",
+    "size": 4000000,
+    "sha256": "aca3762f4cc570c8fd20f97dd62e0e5dfef8e0c509565452e8294ab867122a85"
+   },
+   {
+    "path": "../files/streets.968aaaa51b14.pack",
+    "size": 4000000,
+    "sha256": "968aaaa51b14a14109a83f233b23f314461ff32d758a67f63c0070aed35a0118"
+   },
+   {
+    "path": "../files/streets.f24ed9a8dd84.pack",
+    "size": 4000000,
+    "sha256": "f24ed9a8dd84c9c56f78728fdcb8fbf276efc047cfc0cb4e07a398f953dcd667"
+   },
+   {
+    "path": "../files/streets.caea30392611.pack",
+    "size": 4000000,
+    "sha256": "caea30392611416960fd8eef216dac270c0cbec0c71192cbbd88c5997288617d"
+   },
+   {
+    "path": "../files/streets.85c78e4e65c3.pack",
+    "size": 4000000,
+    "sha256": "85c78e4e65c3ae10a32be7b762c59d7682d83685c9b8f632a90b075fa3b2eab3"
+   },
+   {
+    "path": "../files/streets.be8a54f078bc.pack",
+    "size": 4000000,
+    "sha256": "be8a54f078bc078d026a2a787bd80b3e51747f471c09dc7a56335e43cc671191"
+   },
+   {
+    "path": "../files/streets.9c119ef639ce.pack",
+    "size": 4000000,
+    "sha256": "9c119ef639ce1afc3269b519869a6f00246356870b7b234cdaabf72f68c9b235"
+   },
+   {
+    "path": "../files/streets.e06a16edf86f.pack",
+    "size": 4000000,
+    "sha256": "e06a16edf86fa0f9df430d8df3918df5b32e424aeaf8353a145b3bcd49fda3c3"
+   },
+   {
+    "path": "../files/streets.0ace572dfcc0.pack",
+    "size": 4000000,
+    "sha256": "0ace572dfcc0f5a925d3d36239e696993461922d8bbc5eed1bfe107151b80010"
+   },
+   {
+    "path": "../files/streets.223815b91d11.pack",
+    "size": 4000000,
+    "sha256": "223815b91d1126a67154212208ce5e8d62bb1d2e4ea52f64bc3c9267e4d229d8"
+   },
+   {
+    "path": "../files/streets.8d82fca9c5cc.pack",
+    "size": 4000000,
+    "sha256": "8d82fca9c5cca407361f3c0c26fc8d968740dda58ef311149584d8143d40a4ba"
+   },
+   {
+    "path": "../files/streets.a3e10ded31ca.pack",
+    "size": 4000000,
+    "sha256": "a3e10ded31cabee716488d58a292647305f7fa8cd5452170ef3bf91d617e9096"
+   },
+   {
+    "path": "../files/streets.5ea7b2ad6bcb.pack",
+    "size": 4000000,
+    "sha256": "5ea7b2ad6bcb44709270ddf11beea3ede98165fa2e99b891781f5d38fc8dee35"
+   },
+   {
+    "path": "../files/streets.9d82b8fb5938.pack",
+    "size": 4000000,
+    "sha256": "9d82b8fb5938d2b8cecb9ea48b696e50bbc9709514c543592668be804a7cc913"
+   },
+   {
+    "path": "../files/streets.dc477adb7d84.pack",
+    "size": 4000000,
+    "sha256": "dc477adb7d846efd1f0d4e6a2da0349374973c572e834803aecf20589eeae7ae"
+   },
+   {
+    "path": "../files/streets.01d89e212520.pack",
+    "size": 4000000,
+    "sha256": "01d89e21252090aa5c49d90c2ea1bdaa96972d0f9ee8ef493e54c9771f8ae7ef"
+   },
+   {
+    "path": "../files/streets.6971b52fe669.pack",
+    "size": 4000000,
+    "sha256": "6971b52fe6692575b5fa016d690809f4e1de3a4d2a8a23e4b8179b2e80bb88a2"
+   },
+   {
+    "path": "../files/streets.6eb5eb2c6b65.pack",
+    "size": 4000000,
+    "sha256": "6eb5eb2c6b65c2ec605e563350b8e905e133e85ebc331983e8f687a91167e220"
+   },
+   {
+    "path": "../files/streets.2a014a75b7e9.pack",
+    "size": 4000000,
+    "sha256": "2a014a75b7e9221d980a0fae7d92977e142f4701101e60da088fd693478a7f7f"
+   },
+   {
+    "path": "../files/streets.31b9a111d84c.pack",
+    "size": 4000000,
+    "sha256": "31b9a111d84c05058bd2e99bf36436938a3a473b0fa2346ca2c70360fbc210e9"
+   },
+   {
+    "path": "../files/streets.7697bdaa635c.pack",
+    "size": 4000000,
+    "sha256": "7697bdaa635ce63b180f67bb87f1df6ee3ef77419bb6d557222f27aab7139ee3"
+   },
+   {
+    "path": "../files/streets.fe229f2e0308.pack",
+    "size": 4000000,
+    "sha256": "fe229f2e030848be66747be638b42bd2ccd18d54d50289fd6e8fde51d498916c"
+   },
+   {
+    "path": "../files/streets.5ce908320194.pack",
+    "size": 4000000,
+    "sha256": "5ce908320194ca5e9935910ed9130f1b765e13aa00e431d6fd953ca07e3df28e"
+   },
+   {
+    "path": "../files/streets.548cec74738a.pack",
+    "size": 4000000,
+    "sha256": "548cec74738afb0e9729a6f74a9495a25b06a74d11cd4898ec1ff5b25419019e"
+   },
+   {
+    "path": "../files/streets.f1a6a8ebf01f.pack",
+    "size": 4000000,
+    "sha256": "f1a6a8ebf01f495ac791b6e1b7ef92e3835c40ba757b2db9ec83bc72f2f240b9"
+   },
+   {
+    "path": "../files/streets.ae522d0bdfc8.pack",
+    "size": 4000000,
+    "sha256": "ae522d0bdfc8929a010d6698cf86c09d73a2b7acd4cab4d507caf94cd8590220"
+   },
+   {
+    "path": "../files/streets.ac5f5a000442.pack",
+    "size": 4000000,
+    "sha256": "ac5f5a000442413a362f972a8be4498e2bb55ef068037cad9020e8a805f033cf"
+   },
+   {
+    "path": "../files/streets.ce3e987cbb05.pack",
+    "size": 4000000,
+    "sha256": "ce3e987cbb050d5f1b1377f1d1dade5729f5952b224fc9125e9c2c61e9c7097e"
+   },
+   {
+    "path": "../files/streets.aabe1ff47a66.pack",
+    "size": 4000000,
+    "sha256": "aabe1ff47a66fda1fe76f89e09d5c917d23a361966fb9e93985693a37a3ba16e"
+   },
+   {
+    "path": "../files/streets.2b495e22889b.pack",
+    "size": 4000000,
+    "sha256": "2b495e22889b8f7a44a3195239172e9886348be8414ec924989a792c234bda83"
+   },
+   {
+    "path": "../files/streets.f7139745e86d.pack",
+    "size": 4000000,
+    "sha256": "f7139745e86d8c8cd94a51e46cf2a1501262bba4204877fdb1e614cbf590de69"
+   },
+   {
+    "path": "../files/streets.d32a4e6dc73f.pack",
+    "size": 4000000,
+    "sha256": "d32a4e6dc73fd4a36b7fe46ee7118e9e7c98427515631617411c3c66bffc7031"
+   },
+   {
+    "path": "../files/streets.4224d68a6907.pack",
+    "size": 4000000,
+    "sha256": "4224d68a69072aca03da191a8370c34be68c5b01c83fcddc165fcf6f3d3461da"
+   },
+   {
+    "path": "../files/streets.297bc956f856.pack",
+    "size": 4000000,
+    "sha256": "297bc956f85655a9f96a6713d6fe11a33d8d934c13f59dc73458439f82810f8b"
+   },
+   {
+    "path": "../files/streets.209ad57c0cc5.pack",
+    "size": 4000000,
+    "sha256": "209ad57c0cc5b9e71e3e1cab3efb849b52327a750a699738b8d04af40fbc512c"
+   },
+   {
+    "path": "../files/streets.4a541fceace7.pack",
+    "size": 4000000,
+    "sha256": "4a541fceace76d4b07691688ef0f63578dad50a594fc7276c0f0c6eac394ef3c"
+   },
+   {
+    "path": "../files/streets.3ac75fce7e5b.pack",
+    "size": 4000000,
+    "sha256": "3ac75fce7e5b5fcb1131af55f5963ed6769e86367cea4940f592470f2fe349b7"
+   },
+   {
+    "path": "../files/streets.f9fed084216b.pack",
+    "size": 4000000,
+    "sha256": "f9fed084216b74b37dd5d12b8857c691d0ecaf08685706942ab973e68c6ab1c9"
+   },
+   {
+    "path": "../files/streets.478b304388c0.pack",
+    "size": 4000000,
+    "sha256": "478b304388c057d13ca8543835d383e685cbc47253ced85f307ec4e493437dca"
+   },
+   {
+    "path": "../files/streets.9f381595b559.pack",
+    "size": 4000000,
+    "sha256": "9f381595b5593c8de8173c90d8d1d8354b0ce58af0df2e994b3497a602dba2bf"
+   },
+   {
+    "path": "../files/streets.bf059a244def.pack",
+    "size": 4000000,
+    "sha256": "bf059a244defa14bde7aae71dd33f19bf2aabd0480972a29c5be11ac3778fdde"
+   },
+   {
+    "path": "../files/streets.fa2af3e28cb6.pack",
+    "size": 4000000,
+    "sha256": "fa2af3e28cb617f16832cfc591eb704d45cc98da8064f2dfacb3535e95ec886b"
+   },
+   {
+    "path": "../files/streets.0c3d7374c241.pack",
+    "size": 4000000,
+    "sha256": "0c3d7374c241b998b2f749227423e7fe0a82b6b7c7b1d52bee28b02f1af13501"
+   },
+   {
+    "path": "../files/streets.351a626bdf39.pack",
+    "size": 4000000,
+    "sha256": "351a626bdf3924515bccd4a1864ef6acb2c16a2f6b21791da062c80f79912bcc"
+   },
+   {
+    "path": "../files/streets.ed5762fd069a.pack",
+    "size": 4000000,
+    "sha256": "ed5762fd069af259ca56725f888b9d17a87c5f278a07320932d0cab14a9f0777"
+   },
+   {
+    "path": "../files/streets.bf8208efb27f.pack",
+    "size": 1112762,
+    "sha256": "bf8208efb27fc1abec71f7fed7ea1d3edc6919e330860ee125cab2036f6442d9"
+   }
+  ]
+ },
+ "names": {
+  "en": "Switzerland",
+  "de": "Schweiz",
+  "fr": "Suisse"
+ }
+}
