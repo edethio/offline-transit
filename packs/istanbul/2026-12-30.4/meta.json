@@ -1,5 +1,5 @@
 {
- "version": "2026-12-30.2",
+ "version": "2026-12-30.4",
  "builtAt": "2026-12-30",
  "schemaVersion": 1,
  "city": "istanbul",
@@ -48,7 +48,7 @@
    "url": "https://overturemaps.org",
    "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0",
    "licenceUrl": "https://docs.overturemaps.org/attribution/",
-   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Sights, squares, parks and districts: © OpenStreetMap contributors, ODbL 1.0."
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours, sights, squares, parks and districts: © OpenStreetMap contributors, ODbL 1.0."
   }
  ],
  "notices": [
@@ -82,13 +82,14 @@
   "patterns": 2745,
   "trips": 134323,
   "skippedTrips": 0,
-  "places": 328721
+  "places": 333389,
+  "hours": 7820
  },
  "files": {
   "timetable": {
-   "path": "../files/timetable.54f5bca71625.pack",
-   "size": 598744,
-   "sha256": "54f5bca716250959177bd31dad1c70f5cd6e97d051ef94356a72612ab00b5f3f",
+   "path": "../files/timetable.9fc42ac325b5.pack",
+   "size": 598754,
+   "sha256": "9fc42ac325b5ce907c4580445251a355765610b08ea5663c1c49c6cc31cf9001",
    "required": true
   },
   "walk": {
@@ -96,6 +97,12 @@
    "size": 8692,
    "sha256": "ec9ac19c567297c243b9431f62e0c482193f7b8d3d3cb561093d9b6d246db933",
    "required": true
+  },
+  "roads": {
+   "path": "../files/roads.bf99816e9f64.pack",
+   "size": 438404,
+   "sha256": "bf99816e9f6435f584041f3a71ab07430b505202311c652e5daebe3180c5ed90",
+   "required": false
   },
   "map": {
    "path": "../files/map.ddeb0aae4f9b.pack",
@@ -105,11 +112,11 @@
    "kind": "raster"
   },
   "poi": {
-   "path": "../files/poi.21b775bad05b.pack",
-   "size": 4672432,
-   "sha256": "21b775bad05b2a9c23c53a3ab22d55e99362424ffa3feaf1e7ab5bb97afc3e97",
+   "path": "../files/poi.7ef5d2f90659.pack",
+   "size": 4743912,
+   "sha256": "7ef5d2f906596070389aba581bab9b07472df7305971d37b66ce610b5a660160",
    "required": false,
-   "source": "2026-12-16.0/2"
+   "source": "2026-12-16.0/3"
   }
  },
  "streets": {
