@@ -67,13 +67,17 @@ def build(archive, config):
             if kind == 1 and info.get("kind", b"").decode() in AREAS and info.get("name"):
                 for shape in _shapes(geometry):
                     areas.add((*place(*shape[0], extent), info["name"].decode()))
-    areas = sorted(areas, key=lambda a: a[2])
+    by_cell = {}  # a country has too many places to compare each street with all of them
+    for a in areas:
+        by_cell.setdefault((int(a[0] // AREA), int(a[1] // AREA)), []).append(a)
     found = []
     for name, points in lines.items():
         for group in _clusters(points):
             x, y = (sum(p[i] for p in group) / len(group) for i in (0, 1))
             x, y = min(group, key=lambda p: ((p[0] - x) ** 2 + (p[1] - y) ** 2, p))
-            far, area = min((((a[0] - x) ** 2 + (a[1] - y) ** 2, a[2]) for a in areas), default=(math.inf, ""))
+            i, j = int(x // AREA), int(y // AREA)
+            near = [a for u in (-1, 0, 1) for v in (-1, 0, 1) for a in by_cell.get((i + u, j + v), ())]
+            far, area = min((((a[0] - x) ** 2 + (a[1] - y) ** 2, a[2]) for a in near), default=(math.inf, ""))
             found.append((round(y / ky * 100), round(x / kx * 100), name, round(y / ky * 1e5), round(x / kx * 1e5), area if far < AREA ** 2 else ""))
     if not found:
         return None
