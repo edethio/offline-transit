@@ -1,6 +1,6 @@
 {
- "version": "2026-12-29.8",
- "builtAt": "2026-12-29",
+ "version": "2026-12-30.2",
+ "builtAt": "2026-12-30",
  "schemaVersion": 1,
  "city": "istanbul",
  "name": "Istanbul",
@@ -35,6 +35,14 @@
    "attribution": "© OpenStreetMap contributors"
   },
   {
+   "name": "Detailed street map",
+   "onMap": false,
+   "url": "https://protomaps.com",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the city, buildings and shops left out."
+  },
+  {
    "name": "Restaurants, sights and shops",
    "onMap": false,
    "url": "https://overturemaps.org",
@@ -46,6 +54,10 @@
  "notices": [
   {
    "text": "M7 is shown as closed between Mecidiyeköy and Çağlayan. This is not officially confirmed.",
+   "translations": {
+    "de": "Die M7 ist zwischen Mecidiyeköy und Çağlayan als gesperrt eingetragen. Offiziell bestätigt ist das nicht.",
+    "fr": "La M7 est indiquée comme fermée entre Mecidiyeköy et Çağlayan. Ce n’est pas confirmé officiellement."
+   },
    "severity": "info",
    "lines": [
     "rail:M7"
@@ -55,6 +67,10 @@
   },
   {
    "text": "New Year's Eve: roads around Taksim were closed from the afternoon last year. Prefer the metro.",
+   "translations": {
+    "de": "Silvester: Letztes Jahr waren die Straßen rund um den Taksim-Platz ab dem Nachmittag gesperrt. Nimm lieber die Metro.",
+    "fr": "Saint-Sylvestre : l’an dernier, les rues autour de Taksim étaient fermées dès l’après-midi. Préférez le métro."
+   },
    "severity": "warning",
    "from": "2026-12-31",
    "until": "2026-12-31"
@@ -89,11 +105,54 @@
    "kind": "raster"
   },
   "poi": {
-   "path": "../files/poi.2ddd048c603d.pack",
+   "path": "../files/poi.21b775bad05b.pack",
    "size": 4672432,
-   "sha256": "2ddd048c603d23f94751bce9a8e8a1845277e90cb98958f387ef435790509669",
+   "sha256": "21b775bad05b2a9c23c53a3ab22d55e99362424ffa3feaf1e7ab5bb97afc3e97",
    "required": false,
    "source": "2026-12-16.0/2"
   }
+ },
+ "streets": {
+  "size": 22276442,
+  "date": "2026-03-31",
+  "maxZoom": 15,
+  "bbox": [
+   28.55,
+   40.8,
+   29.4,
+   41.3
+  ],
+  "parts": [
+   {
+    "path": "../files/streets.a51ea45503e9.pack",
+    "size": 4000000,
+    "sha256": "a51ea45503e95abc3d4d4998e0da4e43ea3feeb987657fd1c99973b042e03a1b"
+   },
+   {
+    "path": "../files/streets.e49158ef8829.pack",
+    "size": 4000000,
+    "sha256": "e49158ef88296712e8a42e0a63dd88550004a47ebebb1f7e5c00ce780b8c6a8a"
+   },
+   {
+    "path": "../files/streets.a3371060b206.pack",
+    "size": 4000000,
+    "sha256": "a3371060b20624f3efb412469ac8b1a4f907fb1a1a434bde4b5dc5e1374c98b2"
+   },
+   {
+    "path": "../files/streets.5897651bde42.pack",
+    "size": 4000000,
+    "sha256": "5897651bde42c6c25d288c96cc38a0c05f23465b300c622f518cef9e45edf6a5"
+   },
+   {
+    "path": "../files/streets.1d0e02aa753f.pack",
+    "size": 4000000,
+    "sha256": "1d0e02aa753faf3807cadea80a3a5ae1da093cd216c66cabac6bc9c064915983"
+   },
+   {
+    "path": "../files/streets.82c6221a862d.pack",
+    "size": 2276442,
+    "sha256": "82c6221a862de0efdc5c45246e15b8c1cec01bc0cfc365e25844e98f38e15ffc"
+   }
+  ]
  }
 }
