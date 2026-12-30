@@ -1,5 +1,5 @@
 /* Stores the app itself. City packs are handled by the app and never pass through this cache. */
-const FILES = ["assets/index-DH6w-MWC.js","assets/index-D_JP8lrz.css","assets/maplibre-gl-worker-CLgqgpg1.mjs","assets/streets-I_pKfJ2p.js","icon-180.png","icon-192.png","icon-512.png","index.html","licences.txt","manifest.webmanifest"], CACHE = 'app-59b8a7c73489';
+const FILES = ["assets/index-CAjjsxas.js","assets/index-D_JP8lrz.css","assets/maplibre-gl-worker-CLgqgpg1.mjs","assets/paths-Ch4k2cz6.js","assets/stored-siBjpjBB.js","assets/streets-DxrcwsjF.js","icon-180.png","icon-192.png","icon-512.png","index.html","licences.txt","manifest.webmanifest"], CACHE = 'app-e201675d4003';
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   await cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); // all or nothing
