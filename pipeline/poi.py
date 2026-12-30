@@ -4,7 +4,9 @@ Overture offers two kinds of data. Its places cover shops and restaurants, with 
 Its map layers come from OpenStreetMap and hold sights, squares, parks and districts at exact
 positions and with names in other languages, such as Hagia Sophia for Ayasofya.
 
-Only name, kind and position are used. Phone numbers, e-mail addresses, websites and street
+Opening hours come from OpenStreetMap, see hours.py.
+
+Only name, kind, position and opening hours are used. Phone numbers, e-mail addresses, websites and street
 addresses are never read, because entries of small businesses can belong to a private person.
 """
 import io
@@ -16,13 +18,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
+from . import hours as opening
+
 BUCKET = "https://overturemaps-us-west-2.s3.amazonaws.com/"
 COLUMNS = ["bbox", "names", "confidence", "taxonomy", "operating_status"]
 MAX_FROM_STOP = 1500  # metres. Places without public transport nearby are left out
 SAME_PLACE = 150  # metres, for entries with the same name
 MINIMUM = 0.5  # confidence from which an entry is worth showing
 LANGUAGES = ("en", "de")  # names in other languages that can be searched for
-RECIPE = 2  # raise this when the selection changes, so that the daily run builds the file again
+RECIPE = 3  # raise this when the selection changes, so that the daily run builds the file again
 
 # First match wins: (part of the category path, group shown in the app). None leaves it out.
 GROUPS = [
@@ -104,9 +108,9 @@ def _list(prefix, delimiter=""):
     return _get(f"{BUCKET}?list-type=2&prefix={quote(prefix)}&delimiter={quote(delimiter)}").decode()
 
 
-def version(release):
-    """Changes when the source or our selection changes."""
-    return f"{release}/{RECIPE}"
+def version(release, hours=True):
+    """Changes when the source or our selection changes. Without opening hours the next run tries again."""
+    return f"{release}/{RECIPE}{'' if hours else ' without hours'}"
 
 
 def latest_release():
@@ -158,6 +162,7 @@ def fetch(config, target):
 
     places: [name, category path, confidence, lat, lon]
     map: [name, names in other languages, group, class, lat, lon]
+    hours: rows of hours.fetch(), or None if no server answered
     """
     release, box = latest_release(), config["bbox"]
     places = [[r["names"]["primary"], r["taxonomy"]["hierarchy"], round(r["confidence"], 3), lat, lon]
@@ -174,9 +179,14 @@ def fetch(config, target):
                 group, what = kinds["*"], what or "building"
             if group:
                 objects.append([r["names"]["primary"], other, group, what, lat, lon])
+    try:
+        hours = opening.fetch(config.get("streets", config)["bbox"])
+    except Exception as error:
+        print("No opening hours:", error)
+        hours = None
     target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"release": release, "places": places, "map": objects}, ensure_ascii=False), encoding="utf-8")
+    target.write_text(json.dumps({"release": release, "places": places, "map": objects, "hours": hours}, ensure_ascii=False), encoding="utf-8")
     return target
 
 
@@ -222,6 +232,11 @@ def build(source, stops, landmarks=()):
     found += [(21, m["name"], m.get("other", []), "sight", "landmark", *m["at"][::-1]) for m in landmarks]
     found += [(min(9, int((sure - MINIMUM) / (1 - MINIMUM) * 10)), name, [], group_of(path), path[-1], lat, lon)
               for name, path, sure, lat, lon in data["places"] if sure >= MINIMUM and group_of(path)]
+    # Places with opening hours that only OpenStreetMap knows
+    listed = [(name, other, lat, lon) for _, name, other, _, _, lat, lon in found]
+    _, unknown = opening.match(data.get("hours") or [], listed, kx, ky)
+    found += [(12, row[2], [], opening.KINDS[row[3]][row[4]], row[4], row[0], row[1])
+              for row, _ in unknown if row[4] in opening.KINDS.get(row[3], {})]
     # An entry named like a landmark is that landmark, only in the wrong place or a second time.
     famous = {n.casefold() for p in found if p[0] >= 20 for n in (p[1], *p[2])}
     found = [p for p in found if p[0] > 9 or p[3] not in ("sight", "museum", "culture", "park") or p[1].casefold() not in famous]
@@ -238,6 +253,9 @@ def build(source, stops, landmarks=()):
         twins.append((x, y))
         kept.append((round(lat * 100), round(lon * 100), name, group, what, rank, round(lat * 1e5), round(lon * 1e5), other))
     kept.sort(key=lambda p: (p[0], p[1], p[3], p[2], p[6], p[7]))  # neighbours together compress best
+    week, _ = opening.match(data.get("hours") or [], [(p[2], p[8], p[6] / 1e5, p[7] / 1e5) for p in kept], kx, ky)
+    weeks = sorted({json.dumps(w) for w in week.values()})
+    number, at = {w: i for i, w in enumerate(weeks)}, sorted(week)
     kinds = sorted({(p[3], p[4]) for p in kept})
     position = {k: i for i, k in enumerate(kinds)}
     delta = lambda values: [v - w for v, w in zip(values, [0, *values])]
@@ -247,4 +265,5 @@ def build(source, stops, landmarks=()):
         "name": [p[2] for p in kept], "kind": [position[p[3], p[4]] for p in kept], "rank": [p[5] for p in kept],
         "lat": delta([p[6] for p in kept]), "lon": delta([p[7] for p in kept]),
         "other": {"at": delta([i for i, p in enumerate(kept) if p[8]]), "names": [p[8] for p in kept if p[8]]},
+        "hours": {"at": delta(at), "week": [number[json.dumps(week[i])] for i in at], "weeks": [json.loads(w) for w in weeks]},
     }

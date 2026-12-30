@@ -16,7 +16,7 @@ class FeedError(Exception):
 
 def _csv(handle):
     table = pd.read_csv(handle, dtype=str, encoding="utf-8-sig", index_col=False,
-                        keep_default_na=False)
+                        keep_default_na=False, skipinitialspace=True)
     table.columns = [c.strip() for c in table.columns]
     return table
 

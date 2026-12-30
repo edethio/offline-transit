@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import calendar, pack, poi, streets as street_map, timetable
+from . import calendar, pack, poi, roads, streets as street_map, timetable, water
 from .config import load_adapter
 from .feed import FeedError, read_gtfs, validate, write_gtfs
 
@@ -13,7 +13,7 @@ KEEP = "keep"
 
 def check_counts(new, old):
     """Refuse a pack that lost more than a fifth of its content."""
-    for key in ("stops", "lines", "trips", "places"):
+    for key in ("stops", "lines", "trips", "places", "hours"):
         if old.get(key) and key in new and new[key] < old[key] * (1 - MAX_LOSS):
             raise FeedError(f"{key} fell from {old[key]} to {new[key]}")
 
@@ -47,6 +47,10 @@ def build_city(config, sources, root, today, dump=None, places=None, streets=Non
     days, official, active = calendar.build_calendar(feeds, config["timeZone"], today, holidays)
     if not calendar.covers(days, official, today):
         raise FeedError(f"the timetable covers {days[0]} to {days[official - 1]}, not {today}")
+    # Some feeds promise years, but hold trips for a part of that time only
+    week = range((today - days[0]).days, (today - days[0]).days + 7)
+    if not any(day in week for services in active.values() for running in services.values() for day in running):
+        raise FeedError(f"no service in the week from {today}")
     document, counts = timetable.build(feeds, config, days, official, active, holidays)
     old = previous_meta(root, config["id"])
     if old:
@@ -57,19 +61,31 @@ def build_city(config, sources, root, today, dump=None, places=None, streets=Non
     if config.get("walk"):
         walk = json.loads((config["folder"] / config["walk"]).read_text())
         files["walk"] = {**pack.write_file(folder, "walk", walk), "required": True}
+    elif streets:
+        walk = water.grid(streets, config["streets"]["bbox"])
+        if walk:
+            files["walk"] = {**pack.write_file(folder, "walk", walk), "required": True}
+    elif old and config.get("streets") and "walk" in old["files"]:
+        files["walk"] = old["files"]["walk"]
+    names = roads.build(streets, config) if streets else None
+    if names:
+        files["roads"] = {**pack.write_file(folder, "roads", names), "required": False}
+    elif old and config.get("streets") and "roads" in old["files"]:
+        files["roads"] = old["files"]["roads"]
     if config.get("map"):
         files["map"] = {**pack.write_file(folder, "map", pack.raster_map(config)),
                         "required": False, "kind": "raster"}
 
     if places == KEEP:
-        counts["places"], files["poi"] = old["counts"]["places"], old["files"]["poi"]
+        counts.update({k: old["counts"][k] for k in ("places", "hours") if k in old["counts"]})
+        files["poi"] = old["files"]["poi"]
     elif places:
         stops = document["stops"]
         found = poi.build(places, list(zip((v / 1e5 for v in pack.undelta(stops["lat"])), (v / 1e5 for v in pack.undelta(stops["lon"])))),
                           config.get("landmarks", []))
-        counts["places"] = len(found["name"])
+        counts["places"], counts["hours"] = len(found["name"]), len(found["hours"]["at"])
         files["poi"] = {**pack.write_file(folder, "poi", found), "required": False,
-                        "source": poi.version(found["release"])}
+                        "source": poi.version(found["release"], bool(counts["hours"]))}
         if old:
             check_counts(counts, old["counts"])
 

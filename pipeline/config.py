@@ -18,6 +18,12 @@ def load_city(city_id, root=CITIES):
     return config
 
 
+def published(root=CITIES):
+    """The cities that belong on the server. `publish: false` marks drafts and tests."""
+    return [p.parent.name for p in sorted(Path(root).glob("*/city.yml"))
+            if (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("publish", True)]
+
+
 def load_adapter(config):
     path = config["folder"] / "adapter.py"
     if not path.exists():

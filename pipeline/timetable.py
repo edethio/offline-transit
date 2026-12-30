@@ -49,6 +49,55 @@ def encode_line(points):
     return "".join(out)
 
 
+PALETTE = ["1F5FA8", "B3261E", "1B7F79", "7A3E9D", "B25A00", "2E7D32", "A8326E", "5D4037", "3949AB", "6B7300"]
+
+
+def is_bus(kind):
+    """Buses, coaches, trolleybuses and taxis, but not bus rapid transit (702)."""
+    return kind in (3, 11) or 200 <= kind < 300 or (700 <= kind < 900 and kind != 702) or kind >= 1500
+
+
+def is_boat(kind):
+    return kind == 4 or 1000 <= kind < 1100 or kind == 1200
+
+
+def complete_lines(lines, stops, names, patterns):
+    """Fills what many feeds leave out: names of lines, and colours and routes of rail lines.
+
+    Every bus route on the map at once would hide the map, so those move to `ridePaths`, which the app
+    shows for a chosen ride only."""
+    place = [p if p >= 0 else s for s, p in enumerate(stops["parent"])]
+    of_line = defaultdict(list)
+    for p in patterns:
+        weight = len(p["trips"]["start"]) if "trips" in p else 1
+        of_line[p["line"]].append((weight, p["stops"]))
+    colours, ride_paths = 0, []
+    for i, kind in enumerate(lines["type"]):
+        found = of_line[i]
+        if found and not lines["long"][i]:
+            _, longest = max(found, key=lambda f: (f[0], len(f[1])))
+            ends = [names[stops["name"][s]] for s in (longest[0], longest[-1])]
+            lines["long"][i] = " - ".join(ends)
+        bus = is_bus(kind)
+        ride_paths.append(lines["paths"][i] if bus else [])
+        if bus:
+            lines["paths"][i] = []
+            continue
+        if is_boat(kind):
+            continue
+        if not lines["color"][i]:
+            lines["color"][i], lines["textColor"][i] = PALETTE[colours % len(PALETTE)], "FFFFFF"
+            colours += 1
+        if not lines["paths"][i]:
+            covered = set()  # by station: a train that skips stops adds no second route
+            for _, route in sorted(found, key=lambda f: -len(f[1])):
+                if not covered.issuperset(place[s] for s in route):
+                    covered.update(place[s] for s in route)
+                    lines["paths"][i].append(encode_line((stops["lat"][s] / 1e5, stops["lon"][s] / 1e5) for s in route))
+    if any(ride_paths):
+        lines["ridePaths"] = ride_paths
+
+
 def delta(values):
     return [int(v) for v in np.diff(np.asarray(values, dtype=np.int64), prepend=0)]
 
@@ -309,6 +358,7 @@ def build(feeds, config, days, official, active, holidays=()):
 
     if not patterns:
         raise FeedError("no usable trips")
+    complete_lines(line_columns, stop_columns, names.values, patterns)
     if not any(stop_columns["platform"]):
         stop_columns.pop("platform")
     for coordinate in ("lat", "lon"):

@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from . import pack, poi
 from .build import KEEP as KEEP_PLACES, build_city, previous_meta
-from .config import CITIES, load_city
+from .config import load_city, published
 from .fetch import fetch_feeds, fetch_places
 
 KEEP = 2  # versions on the server, so that a running download can finish
@@ -58,6 +58,8 @@ def refresh(root, city_id, downloads, today=None):
         known = ((before or {}).get("files", {}).get("poi") or {}).get("source")
         try:
             places = KEEP_PLACES if known and known == poi.version(poi.latest_release()) else fetch_places(config, downloads, True)
+            if places != KEEP_PLACES and before and before["counts"].get("hours") and not json.loads(Path(places).read_text(encoding="utf-8")).get("hours"):
+                places = KEEP_PLACES  # better last month's places than none with opening hours
         except Exception as error:
             if not known:
                 raise
@@ -81,7 +83,7 @@ def refresh(root, city_id, downloads, today=None):
 
 def main(root):
     failed = False
-    for city in sorted(p.parent.name for p in CITIES.glob("*/city.yml")):
+    for city in published():
         try:
             with tempfile.TemporaryDirectory() as downloads:
                 meta, changed = refresh(root, city, downloads)
