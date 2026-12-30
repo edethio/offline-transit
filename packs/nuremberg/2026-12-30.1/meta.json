@@ -1,0 +1,121 @@
+{
+ "version": "2026-12-30.1",
+ "builtAt": "2026-12-30",
+ "schemaVersion": 1,
+ "city": "nuremberg",
+ "name": "Nuremberg",
+ "timeZone": "Europe/Berlin",
+ "locale": "de",
+ "center": [
+  11.0775,
+  49.453
+ ],
+ "bbox": [
+  10.85,
+  49.33,
+  11.3,
+  49.63
+ ],
+ "validFrom": "2026-12-13",
+ "validUntil": "2027-12-11",
+ "extrapolatedUntil": "2028-03-10",
+ "sources": [
+  {
+   "name": "VGN timetable",
+   "url": "https://www.vgn.de/web-entwickler/open-data/",
+   "licence": "CC BY 3.0 DE",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0/de/",
+   "attribution": "VGN – Verkehrsverbund Großraum Nürnberg GmbH. Adapted: cut to the city."
+  },
+  {
+   "name": "Restaurants, hotels and sights",
+   "url": "https://overturemaps.org",
+   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0",
+   "licenceUrl": "https://docs.overturemaps.org/attribution/",
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0.",
+   "onMap": false
+  },
+  {
+   "name": "Detailed street map",
+   "url": "https://protomaps.com",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the city, buildings and shops left out."
+  }
+ ],
+ "notices": [],
+ "counts": {
+  "stops": 4188,
+  "lines": 283,
+  "patterns": 2021,
+  "trips": 42967,
+  "skippedTrips": 0,
+  "places": 62173,
+  "hours": 0
+ },
+ "files": {
+  "timetable": {
+   "path": "../files/timetable.4cd7c90ec807.pack",
+   "size": 175357,
+   "sha256": "4cd7c90ec807f1cb1406882fc18dd142c6838170f2003f6601942cc9661809c1",
+   "required": true
+  },
+  "walk": {
+   "path": "../files/walk.8373eb0be0cb.pack",
+   "size": 9789,
+   "sha256": "8373eb0be0cbe5140c7a5e9bc5920cb7609e59756cd4d693bebd0a39d2aee776",
+   "required": true
+  },
+  "roads": {
+   "path": "../files/roads.c528bef2221c.pack",
+   "size": 103156,
+   "sha256": "c528bef2221c89d58040370f553c986c7dbedd3240fb76e258470be22fae3f86",
+   "required": false
+  },
+  "poi": {
+   "path": "../files/poi.5ce50c60fb87.pack",
+   "size": 964333,
+   "sha256": "5ce50c60fb87a757cfaad7c27dfd0b9232c8f33f0013ea6d0a17a9712ead73ea",
+   "required": false,
+   "source": "2026-12-16.0/3 without hours"
+  }
+ },
+ "streets": {
+  "size": 13926855,
+  "date": "2026-03-31",
+  "maxZoom": 15,
+  "bbox": [
+   10.85,
+   49.33,
+   11.3,
+   49.63
+  ],
+  "parts": [
+   {
+    "path": "../files/streets.b735581c42eb.pack",
+    "size": 4000000,
+    "sha256": "b735581c42eb9bebe84b40594328e84e33c45874e6e2205b3b089966395502e1"
+   },
+   {
+    "path": "../files/streets.5352998bb0c6.pack",
+    "size": 4000000,
+    "sha256": "5352998bb0c6c289de46dd77ea2a3179070edcc2f4a5a262a7e308b07b8e042f"
+   },
+   {
+    "path": "../files/streets.b3f2451b19d8.pack",
+    "size": 4000000,
+    "sha256": "b3f2451b19d853c0becbab1f547ef0ed55bf034089a6b8af2fd434cf5c3abf89"
+   },
+   {
+    "path": "../files/streets.2bd96f41701f.pack",
+    "size": 1926855,
+    "sha256": "2bd96f41701f92f715ccf1194fe7a58cbe427fb3f8476cde11adae130455ac7a"
+   }
+  ]
+ },
+ "names": {
+  "en": "Nuremberg",
+  "de": "Nürnberg",
+  "fr": "Nuremberg"
+ }
+}
