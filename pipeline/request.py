@@ -41,6 +41,17 @@ OPEN = re.compile(r"creativecommons\.org/(licenses/by(-sa)?/|publicdomain/)|open
                   r"open-government-licence|licence-ouverte|open-licence|licence-odbl|vvlibri\.org/fr/licence/odbl", re.I)
 
 
+# Terms that the database lacks and the owner has approved: number of the feed -> what the app shows
+KNOWN = {
+    648: {"url": "https://www.wienerlinien.at/open-data", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Wiener Linien, Stadt Wien (data.wien.gv.at). Adapted: cut to the city, missing times estimated."},
+}
+
+
+def allowed(entry):
+    return entry["id"] in KNOWN or bool(OPEN.search(entry["licence"]))
+
+
 class Refused(Exception):
     """An answer for the person who asked."""
 
@@ -117,7 +128,7 @@ def configure(city, chosen):
     config.update(country=city["country"], names=names, localName=names.get(config["locale"], names["en"]))
     del config["publish"]
     sources = [{"name": f"Timetable {e['provider']}"[:80], "url": e["licence"] or e["source"], "licence": "See the terms", "licenceUrl": e["licence"] or e["source"],
-                "attribution": f"{e['provider']}. Adapted: cut to the city, missing times estimated."} for e, _, _ in chosen.values()]
+                "attribution": f"{e['provider']}. Adapted: cut to the city, missing times estimated.", **KNOWN.get(e["id"], {})} for e, _, _ in chosen.values()]
     config["sources"] = sources + config["sources"][1:]
     return config
 
@@ -173,12 +184,12 @@ def answer(key, root, target, towns, known, day=None):
     verify(site, key)
     if folder_size(root) + folder_size(site) > SITE:
         raise Refused("There is no space left on the server for another city.")
-    clear = all(OPEN.search(e["licence"]) for e, _, _ in chosen.values())
+    clear = all(allowed(e) for e, _, _ in chosen.values())
     size = sum(f["size"] for f in meta["files"].values()) / 1e6
     text = [f"**{city['names'][0]}** can be built.", "",
             f"- {meta['counts']['stops']:,} stops, {meta['counts']['lines']:,} lines, valid until {meta['validUntil']}",
             f"- {size:.1f} MB, street map {meta['streets']['size'] / 1e6:.0f} MB" if "streets" in meta else f"- {size:.1f} MB", "", "Sources:"]
-    text += [f"- {e['provider']} (mdb-{e['id']}), licence: {e['licence'] or 'not stated'}{'' if OPEN.search(e['licence']) else ' **(to be checked)**'}" for e, _, _ in chosen.values()]
+    text += [f"- {e['provider']} (mdb-{e['id']}), licence: {KNOWN.get(e['id'], e)['licence'] or 'not stated'}{'' if allowed(e) else ' **(to be checked)**'}" for e, _, _ in chosen.values()]
     return "\n".join(text + (["", "Not used:", tried] if tried else [])), clear
 
 
