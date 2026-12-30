@@ -1,0 +1,38 @@
+# The whole country as one pack.
+name: Switzerland
+localName: Schweiz
+names: {en: Switzerland, de: Schweiz, fr: Suisse}
+country: CH
+timeZone: Europe/Zurich
+locale: de
+center: [8.5402, 47.3782]         # lon, lat: Zurich main station
+bbox: [5.90, 45.80, 10.55, 47.85] # west, south, east, north
+
+feeds:
+  national: # a new address every year in December
+    url: https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink
+
+places: true
+
+sources:
+  - name: National timetable
+    url: https://opentransportdata.swiss
+    licence: Open use, source must be named
+    licenceUrl: https://opentransportdata.swiss/en/terms-of-use/
+    attribution: "opentransportdata.swiss. Adapted: selected, names shortened."
+  - name: Restaurants, hotels and sights
+    url: https://overturemaps.org
+    licence: CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0
+    licenceUrl: https://docs.overturemaps.org/attribution/
+    attribution: "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0."
+    onMap: false
+  - name: Detailed street map
+    url: https://protomaps.com
+    licence: ODbL 1.0
+    licenceUrl: https://opendatacommons.org/licenses/odbl/1-0/
+    attribution: "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the country, buildings and shops left out."
+
+streets:
+  url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles
+  maxZoom: 14 # with 15 the map would not fit on the server
+  bbox: [5.90, 45.80, 10.55, 47.85]

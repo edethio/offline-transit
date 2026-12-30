@@ -10,7 +10,7 @@ bbox: [5.70, 49.42, 6.56, 50.21]  # west, south, east, north
 
 feeds:
   national:
-    url: https://data.public.lu/fr/datasets/r/41ca1930-761a-42c3-a297-72facd2ad43e # mdb-3132 is an older copy
+    dataset: https://data.public.lu/api/1/datasets/horaires-et-arrets-des-transport-publics-gtfs/ # a new file every few weeks
 
 places: true
 
