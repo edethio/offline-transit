@@ -1,0 +1,181 @@
+{
+ "version": "2026-12-31.1",
+ "builtAt": "2026-12-31",
+ "schemaVersion": 1,
+ "city": "luxembourg",
+ "name": "Luxembourg",
+ "timeZone": "Europe/Luxembourg",
+ "locale": "lb",
+ "center": [
+  6.13,
+  49.61
+ ],
+ "bbox": [
+  5.7,
+  49.42,
+  6.56,
+  50.21
+ ],
+ "validFrom": "2026-12-30",
+ "validUntil": "2027-07-02",
+ "extrapolatedUntil": "2027-09-30",
+ "sources": [
+  {
+   "name": "National timetable",
+   "url": "https://data.public.lu/en/datasets/horaires-et-arrets-des-transport-publics-gtfs/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Administration des transports publics, Luxembourg. Adapted: names shortened."
+  },
+  {
+   "name": "Restaurants, hotels and sights",
+   "url": "https://overturemaps.org",
+   "licence": "CDLA Permissive 2.0, Apache 2.0, CC0 1.0, ODbL 1.0",
+   "licenceUrl": "https://docs.overturemaps.org/attribution/",
+   "attribution": "Overture Maps Foundation. Includes data from Meta, Foursquare, Microsoft and AllThePlaces. Adapted: selected, names shortened. Opening hours and sights: © OpenStreetMap contributors, ODbL 1.0.",
+   "onMap": false
+  },
+  {
+   "name": "Detailed street map",
+   "url": "https://protomaps.com",
+   "licence": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors. Tiles: Protomaps. Adapted: cut to the country, buildings and shops left out."
+  }
+ ],
+ "notices": [],
+ "counts": {
+  "stops": 2727,
+  "lines": 717,
+  "patterns": 1809,
+  "trips": 31288,
+  "skippedTrips": 0,
+  "places": 39803,
+  "hours": 3099
+ },
+ "files": {
+  "timetable": {
+   "path": "../files/timetable.e1881c1e18c3.pack",
+   "size": 2069936,
+   "sha256": "e1881c1e18c3a8fe19c159a554f9d8b518ce770e61395076679fe69f77b0f274",
+   "required": true
+  },
+  "walk": {
+   "path": "../files/walk.2fae1936d3bd.pack",
+   "size": 21859,
+   "sha256": "2fae1936d3bd423662370a7c81c45b6611a51ef9da697057432ed1c271aeb77f",
+   "required": true
+  },
+  "roads": {
+   "path": "../files/roads.4310effdd650.pack",
+   "size": 187463,
+   "sha256": "4310effdd65037673341de53f77f534fa082ce18b91e09ad4cf9640782689dc2",
+   "required": false
+  },
+  "poi": {
+   "path": "../files/poi.0670c37bc5ee.pack",
+   "size": 590329,
+   "sha256": "0670c37bc5ee3582874bab97b4e2ecf57c13dd9f6c6dfe94bd171121cd45868a",
+   "required": false,
+   "source": "2026-12-16.0/3"
+  }
+ },
+ "streets": {
+  "size": 63628440,
+  "date": "2026-03-31",
+  "maxZoom": 15,
+  "bbox": [
+   5.7,
+   49.42,
+   6.56,
+   50.21
+  ],
+  "parts": [
+   {
+    "path": "../files/streets.fc92396dbe65.pack",
+    "size": 4000000,
+    "sha256": "fc92396dbe6514a52066f2ed0c113be4c79d654e43eadd55517a204331514ed0"
+   },
+   {
+    "path": "../files/streets.02de8fccfdc0.pack",
+    "size": 4000000,
+    "sha256": "02de8fccfdc0a3407251f34ebe0e95eb8353708765f4a10fda4dcb7bc0dc284a"
+   },
+   {
+    "path": "../files/streets.144c75883212.pack",
+    "size": 4000000,
+    "sha256": "144c75883212ad1babcf0c5c07fe11b5e84416450602a69bc18e506c7567a683"
+   },
+   {
+    "path": "../files/streets.abe4300465a4.pack",
+    "size": 4000000,
+    "sha256": "abe4300465a412cfd49d59c460921f50b9edc0398df312f1982cc5316dddbde4"
+   },
+   {
+    "path": "../files/streets.c0d07870c2de.pack",
+    "size": 4000000,
+    "sha256": "c0d07870c2defe32d15cb6916955b63dfff13a52fb22175abc6189e8777dc05e"
+   },
+   {
+    "path": "../files/streets.af432b3b298c.pack",
+    "size": 4000000,
+    "sha256": "af432b3b298c7f47c7527d01bf8fe3a271095c4afa1a99fc8fa00384fcb4115f"
+   },
+   {
+    "path": "../files/streets.e0c7795a103e.pack",
+    "size": 4000000,
+    "sha256": "e0c7795a103e28c8122abbb4d5698e5de45ee97161e8d7c3193906d59b770a82"
+   },
+   {
+    "path": "../files/streets.5e7e7554f31b.pack",
+    "size": 4000000,
+    "sha256": "5e7e7554f31b722b5db66be8ffce61f89cbb5801be02312513210ad36fc5e98a"
+   },
+   {
+    "path": "../files/streets.e2b348a1f24f.pack",
+    "size": 4000000,
+    "sha256": "e2b348a1f24faa8ede9171cf6e9bf6fbfa833d2df64d606042817cfbecc5de67"
+   },
+   {
+    "path": "../files/streets.260891c9144b.pack",
+    "size": 4000000,
+    "sha256": "260891c9144b449e504e45d4e023e4905b7914edf335911cf06f7214e70e948b"
+   },
+   {
+    "path": "../files/streets.00170deaec0d.pack",
+    "size": 4000000,
+    "sha256": "00170deaec0da8cd7c63e0ca26a8c46faae29ec517b6dd5c06129dad79ee2f6b"
+   },
+   {
+    "path": "../files/streets.aaf81883d83a.pack",
+    "size": 4000000,
+    "sha256": "aaf81883d83a54e2943a239680e56ed90825963c2eedf3643cc158e8aaa9b585"
+   },
+   {
+    "path": "../files/streets.4947e7f8475d.pack",
+    "size": 4000000,
+    "sha256": "4947e7f8475dbe1ce58e34d170ba5ad30b6a0a55fdb954e5be3ebe63a715c1c1"
+   },
+   {
+    "path": "../files/streets.55a88448b03d.pack",
+    "size": 4000000,
+    "sha256": "55a88448b03da510bb32229fffc026905027bde1639e7c07113b26e02960b041"
+   },
+   {
+    "path": "../files/streets.9225d5469e0d.pack",
+    "size": 4000000,
+    "sha256": "9225d5469e0d9b2955e58fce0a8ba22c102b652f3537dda86d627559af2b6194"
+   },
+   {
+    "path": "../files/streets.4bcc99c3165c.pack",
+    "size": 3628440,
+    "sha256": "4bcc99c3165cde9334d9774e94750becc408928429bffdb71b0544b63ab92907"
+   }
+  ]
+ },
+ "names": {
+  "en": "Luxembourg",
+  "de": "Luxemburg",
+  "fr": "Luxembourg"
+ }
+}
